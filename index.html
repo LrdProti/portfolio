@@ -1,53 +1,386 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Marc Prothmann · AI fashion imagery and film</title>
-<meta name="description" content="Portfolio of Marc Prothmann: fashion films, editorials and campaign concepts made with generative AI, from creative direction to final edit.">
-<meta property="og:title" content="Marc Prothmann · AI fashion imagery and film">
-<meta property="og:description" content="Fashion films, editorials and campaign concepts made with generative AI.">
-<meta property="og:image" content="https://skingen.studio/media/og-image.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="627">
-<meta property="og:url" content="https://skingen.studio/">
-<meta property="og:site_name" content="Marc Prothmann">
-<meta name="twitter:card" content="summary_large_image">
-<meta property="og:type" content="website">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    /* Ansicht waehlen, bevor etwas gezeichnet wird.
+       Handy (html.is-m): Fensterbreite unter 640px, oder Touch-Geraet mit kurzer
+       Bildschirmseite unter 640px. So bleibt ein Handy auch im Querformat in der
+       Handy-Ansicht, ein iPad nie. Sonst Desktop/iPad (html.is-d).
+       Beim Aendern der Fenstergroesse wird nur die Klasse getauscht, kein Neuladen;
+       mobile-feed.js hoert auf das Ereignis "sg:view". */
+    (function () {
+      var BP = 640, root = document.documentElement;
+      function isPhone() {
+        var w = window.innerWidth || root.clientWidth;
+        var s = Math.min(screen.width, screen.height);
+        var coarse = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
+        return w < BP || (coarse && s < BP);
+      }
+      function apply(first) {
+        var m = isPhone();
+        if (!first && root.classList.contains('is-m') === m) return;
+        root.classList.toggle('is-m', m);
+        root.classList.toggle('is-d', !m);
+        if (!first) window.dispatchEvent(new CustomEvent('sg:view', { detail: { phone: m } }));
+      }
+      apply(true);
+      window.addEventListener('resize', function () { apply(false); });
+      window.addEventListener('orientationchange', function () { apply(false); });
+    })();
+  </script>
+  <title>SKINGEN STUDIO</title>
+  <meta name="description" content="SKINGEN STUDIO is an AIGC creative studio. Commercials, brand films, product images and social content with generative AI.">
+  <link rel="canonical" href="https://skingen.studio/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://skingen.studio/">
+  <meta property="og:title" content="SKINGEN STUDIO">
+  <meta property="og:description" content="AIGC Creative Studio. Commercials, brand films, product images and social content with generative AI.">
+  <meta property="og:image" content="https://skingen.studio/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/favicon-180.png">
+  <link rel="preload" href="assets/fonts/nunito-sans-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css?v=20261211">
+  <link rel="stylesheet" href="assets/home.css?v=20261211">
+  <link rel="stylesheet" href="assets/mobile-feed.css?v=20261211">
+  <link rel="stylesheet" href="assets/blitze.css?v=20261211">
+  <link rel="stylesheet" href="assets/buttons.css?v=20261211">
+  <link rel="stylesheet" href="assets/desktop.css?v=20261211">
+  <script>
+    try{var r=document.documentElement;if(false&&!r.classList.contains('is-m')&&!sessionStorage.getItem('sg-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('intro')}catch(e){}
+  </script>
+  <script defer src="assets/mobile-feed.js?v=20261211"></script>
+  <script defer src="assets/studio-story.js?v=20261211"></script>
+  <script defer src="assets/blitze.js?v=20261211"></script>
+  <script defer src="assets/desktop.js?v=20261211"></script>
+  <script defer src="assets/cookie-consent.js?v=20261211t"></script>
+  <script defer src="assets/s.js?v=20261211t" data-site="skingen"></script>
 </head>
-<body>
-
-<header class="top">
-  <a class="who" href="./"><span class="name">Marc Prothmann</span> <span class="what">AI fashion imagery and film</span></a>
-  <nav class="nav" aria-label="Pages">
-    <a href="overview.html">Overview</a>
-    <a href="video.html">Video</a>
-    <a href="imagery.html">Imagery</a>
-    <a href="information.html">Information</a>
-  </nav>
-</header>
+<body id="top">
 
 <main>
-  <section class="start" id="start" aria-label="Selected work"></section>
-  <noscript><p class="noscript">This page needs JavaScript to show the work. Write to contact@skingen.studio for a PDF.</p></noscript>
+
+  <!-- DESKTOP UND IPAD · Karussell -->
+    
+
+  <div class="mobile-feed mv">
+    <header class="feed-header">
+      <button class="feed-brand" type="button" aria-label="SKINGEN STUDIO, back to Work">
+        <img src="assets/logo-skingen.png" alt="">
+      </button>
+      <p class="feed-studio-label"><b>SKINGEN STUDIO</b><span>AIGC Creative Studio</span></p>
+      <a class="pill feed-contact" href="mailto:contact@skingen.studio?subject=Project%20inquiry&amp;body=Hi%20Marc%2C%0D%0A%0D%0AI%E2%80%99d%20like%20to%20talk%20about%20a%20project%20for%20%5Bbrand%20or%20company%5D.%20We%E2%80%99re%20working%20on%20%5Bproject%5D%20and%20could%20use%20help%20with%20%5Bwhat%20you%20need%5D.%0D%0A%0D%0AWould%20you%20be%20up%20for%20a%20quick%20call%3F%0D%0A%0D%0ABest%2C%0D%0A%5BName%5D">Contact</a>
+      <nav class="feed-nav" aria-label="Portfolio pages">
+        <button type="button" aria-controls="feed-work" aria-current="page">Work</button>
+        <button type="button" aria-controls="feed-cases">Use Cases</button>
+        <button type="button" aria-controls="feed-studio">Studio</button>
+        <button type="button" aria-controls="feed-about">About</button>
+      </nav>
+    </header>
+
+    <div class="feed-panels">
+      <div class="feed-panel feed-work" id="feed-work" role="region" aria-label="Work" tabindex="0">
+        <article class="feed-post" id="work-floral-1">
+          <img src="assets/portfolio/floral-1.jpg" alt="Beauty portrait with a coral flower headpiece" draggable="false" fetchpriority="high">
+          <div class="feed-caption"><h2><button class="feed-caption-title" type="button">Floral Beauty I</button></h2><p>Extended the beauty editorial with a sculptural coral flower headpiece and a new background.</p><a class="feed-case-link" href="#use-case-extend" aria-label="View Use Cases: Extend">Extend</a></div>
+          <template class="feed-project-copy">
+            <h2>Floral Beauty I</h2>
+            <p>Extended the beauty editorial with a sculptural coral flower headpiece and a new background.</p><a class="feed-case-link" href="#use-case-extend" aria-label="View Use Cases: Extend">Extend</a>
+          </template>
+        </article>
+        <article class="feed-post" id="work-genjutsu-boltao">
+          <button type="button" class="feed-film" aria-label="View project: BOLTAO Concept"><video muted loop playsinline preload="none" poster="assets/portfolio/genjutsu-boltao-4-looks.jpg" src="assets/portfolio/genjutsu-boltao-4-looks.mp4" aria-hidden="true"></video></button>
+          <div class="feed-caption"><h2><button class="feed-caption-title" type="button">BOLTAO Concept</button></h2><p>Created a fisheye fashion film featuring four looks. Independent concept. No affiliation with BOLTAO.</p><a class="feed-case-link" href="#use-case-create" aria-label="View Use Cases: Create">Create</a></div>
+          <template class="feed-project-copy">
+            <h2>BOLTAO Concept</h2>
+            <p>Created a fisheye fashion film featuring four looks. Independent concept. No affiliation with BOLTAO.</p><a class="feed-case-link" href="#use-case-create" aria-label="View Use Cases: Create">Create</a>
+          </template>
+        </article>
+        <article class="feed-post" id="work-white-studio">
+          <button type="button" class="feed-film" aria-label="View project: Vivienne Westwood 2008 Summer Concept Film"><video muted loop playsinline preload="none" poster="assets/portfolio/hero-film.jpg" src="assets/portfolio/hero-film.mp4" aria-hidden="true"></video></button>
+          <div class="feed-caption"><h2><button class="feed-caption-title" type="button">Vivienne Westwood 2008 Summer Concept Film</button></h2><p>Created a white-studio fashion film inspired by Vivienne Westwood’s summer 2008 runway styling. Independent concept. No affiliation with Vivienne Westwood.</p><a class="feed-case-link" href="#use-case-create" aria-label="View Use Cases: Create">Create</a></div>
+          <template class="feed-project-copy">
+            <h2>Vivienne Westwood 2008 Summer Concept Film</h2>
+            <p>Created a white-studio fashion film inspired by Vivienne Westwood’s summer 2008 runway styling. Independent concept. No affiliation with Vivienne Westwood.</p><a class="feed-case-link" href="#use-case-create" aria-label="View Use Cases: Create">Create</a>
+          </template>
+        </article>
+        <article class="feed-post" id="work-nyc-1977">
+          <button type="button" class="feed-film" aria-label="View project: New York 1977 Concept"><video muted loop playsinline preload="none" poster="assets/portfolio/nyc1977.jpg" src="assets/portfolio/nyc1977.mp4" aria-hidden="true"></video></button>
+          <div class="feed-caption"><h2><button class="feed-caption-title" type="button">New York 1977 Concept</button></h2><p>Recast a dance clip in 1977 New York while keeping the original choreography. Independent concept.</p><a class="feed-case-link" href="#use-case-extend" aria-label="View Use Cases: Extend">Extend</a></div>
+          <template class="feed-project-copy">
+            <h2>New York 1977 Concept</h2>
+            <p>Recast a dance clip in 1977 New York while keeping the original choreography. Independent concept.</p><a class="feed-case-link" href="#use-case-extend" aria-label="View Use Cases: Extend">Extend</a>
+          </template>
+        </article>
+        <article class="feed-post" id="work-genjutsu-breakfast-club-recast">
+          <button type="button" class="feed-film" aria-label="View project: LOEWE Concept"><video muted loop playsinline preload="none" poster="assets/portfolio/genjutsu-breakfast-club-recast-cropped.jpg" src="assets/portfolio/genjutsu-breakfast-club-recast-cropped.mp4" aria-hidden="true"></video></button>
+          <div class="feed-caption"><h2><button class="feed-caption-title" type="button">LOEWE Concept</button></h2><p>Recast the Breakfast Club dance scene with new models and LOEWE styling. Independent concept. No affiliation with LOEWE.</p><a class="feed-case-link" href="#use-case-extend" aria-label="View Use Cases: Extend">Extend</a></div>
+          <template class="feed-project-copy">
+            <h2>LOEWE Concept</h2>
+            <p>Recast the Breakfast Club dance scene with new models and LOEWE styling. Independent concept. No affiliation with LOEWE.</p><a class="feed-case-link" href="#use-case-extend" aria-label="View Use Cases: Extend">Extend</a>
+          </template>
+        </article>
+        <article class="feed-post" id="work-baizo-editorial-2">
+          <img src="assets/portfolio/baizo-still-2-topaz.webp" alt="Model on a coral bench with a zebra-print tote" draggable="false" loading="lazy" decoding="async">
+          <div class="feed-caption"><h2><button class="feed-caption-title" type="button">BAIZO Editorial II</button></h2><p>Created a campaign still around BAIZO’s zebra-print tote. Commissioned by BAIZO.</p><a class="feed-case-link" href="#use-case-create" aria-label="View Use Cases: Create">Create</a></div>
+          <template class="feed-project-copy">
+            <h2>BAIZO Editorial II</h2>
+            <p>Created a campaign still around BAIZO’s zebra-print tote. Commissioned by BAIZO.</p><a class="feed-case-link" href="#use-case-create" aria-label="View Use Cases: Create">Create</a>
+          </template>
+        </article>
+        <article class="feed-post" id="work-baizo-editorial-1">
+          <img src="assets/portfolio/baizo-still-1-topaz.webp" alt="Model in a green dress seated on a mint block with a leopard-print tote" draggable="false" loading="lazy" decoding="async">
+          <div class="feed-caption"><h2><button class="feed-caption-title" type="button">BAIZO Editorial I</button></h2><p>Created a campaign still with olive styling and a mint set. Commissioned by BAIZO.</p><a class="feed-case-link" href="#use-case-create" aria-label="View Use Cases: Create">Create</a></div>
+          <template class="feed-project-copy">
+            <h2>BAIZO Editorial I</h2>
+            <p>Created a campaign still with olive styling and a mint set. Commissioned by BAIZO.</p><a class="feed-case-link" href="#use-case-create" aria-label="View Use Cases: Create">Create</a>
+          </template>
+        </article>
+        <article class="feed-post" id="work-feisty">
+          <button type="button" class="feed-film" aria-label="View project: FEISTY B/W Edit"><video muted loop playsinline preload="none" poster="assets/portfolio/feisty-bw-edit.jpg" src="assets/portfolio/feisty-bw-edit.mp4" aria-hidden="true"></video></button>
+          <div class="feed-caption"><h2><button class="feed-caption-title" type="button">FEISTY B/W Edit</button></h2><p>Recast my own phone footage into a black-and-white portrait edit. Independent music edit. No affiliation with the artists.</p><a class="feed-case-link" href="#use-case-extend" aria-label="View Use Cases: Extend">Extend</a></div>
+          <template class="feed-project-copy">
+            <h2>FEISTY B/W Edit</h2>
+            <p>Recast my own phone footage into a black-and-white portrait edit. Independent music edit. No affiliation with the artists.</p><a class="feed-case-link" href="#use-case-extend" aria-label="View Use Cases: Extend">Extend</a>
+          </template>
+        </article>
+        <article class="feed-post" id="work-fat-ice-race">
+          <button type="button" class="feed-film" aria-label="View project: FAT Ice Race Edit"><video muted loop playsinline preload="none" poster="assets/portfolio/fat-ice-race-clean.jpg" src="assets/portfolio/fat-ice-race-clean.mp4" aria-hidden="true"></video></button>
+          <div class="feed-caption"><h2><button class="feed-caption-title" type="button">FAT Ice Race Edit</button></h2><p>Cut race footage and AI mascot shots into a VHS-style edit. Independent edit. No affiliation with FAT Ice Race.</p><a class="feed-case-link" href="#use-case-edit" aria-label="View Use Cases: Edit">Edit</a></div>
+          <template class="feed-project-copy">
+            <h2>FAT Ice Race Edit</h2>
+            <p>Cut race footage and AI mascot shots into a VHS-style edit. Independent edit. No affiliation with FAT Ice Race.</p><a class="feed-case-link" href="#use-case-edit" aria-label="View Use Cases: Edit">Edit</a>
+          </template>
+        </article>
+        <article class="feed-post" id="work-dior-pre-fall">
+          <button type="button" class="feed-film" aria-label="View project: Dior Pre-Fall Fashion Edit"><video muted loop playsinline preload="none" poster="assets/portfolio/dior-pre-fall-clean.jpg" src="assets/portfolio/dior-pre-fall-clean.mp4" aria-hidden="true"></video></button>
+          <div class="feed-caption"><h2><button class="feed-caption-title" type="button">Dior Pre-Fall Fashion Edit</button></h2><p>Cut a fashion study around a Dior Pre-Fall look. Independent concept. No affiliation with Dior.</p><a class="feed-case-link" href="#use-case-edit" aria-label="View Use Cases: Edit">Edit</a></div>
+          <template class="feed-project-copy">
+            <h2>Dior Pre-Fall Fashion Edit</h2>
+            <p>Cut a fashion study around a Dior Pre-Fall look. Independent concept. No affiliation with Dior.</p><a class="feed-case-link" href="#use-case-edit" aria-label="View Use Cases: Edit">Edit</a>
+          </template>
+        </article>
+        <article class="feed-post" id="work-floral-5">
+          <img src="assets/portfolio/floral-5.jpg" alt="Beauty portrait with blue graphic eyeliner against a blue sky" draggable="false" loading="lazy" decoding="async">
+          <div class="feed-caption"><h2><button class="feed-caption-title" type="button">Floral Beauty V</button></h2><p>Extended the beauty series with graphic blue eyeliner and an open-sky setup.</p><a class="feed-case-link" href="#use-case-extend" aria-label="View Use Cases: Extend">Extend</a></div>
+          <template class="feed-project-copy">
+            <h2>Floral Beauty V</h2>
+            <p>Extended the beauty series with graphic blue eyeliner and an open-sky setup.</p><a class="feed-case-link" href="#use-case-extend" aria-label="View Use Cases: Extend">Extend</a>
+          </template>
+        </article>
+        <article class="feed-post" id="work-floral-2">
+          <img src="assets/portfolio/floral-2.jpg" alt="Beauty portrait with a sculptural pink flower collar" draggable="false" loading="lazy" decoding="async">
+          <div class="feed-caption"><h2><button class="feed-caption-title" type="button">Floral Beauty II</button></h2><p>Extended the beauty series with a sculptural pink flower collar and created the dress and background.</p><a class="feed-case-link" href="#use-case-extend" aria-label="View Use Cases: Extend">Extend</a></div>
+          <template class="feed-project-copy">
+            <h2>Floral Beauty II</h2>
+            <p>Extended the beauty series with a sculptural pink flower collar and created the dress and background.</p><a class="feed-case-link" href="#use-case-extend" aria-label="View Use Cases: Extend">Extend</a>
+          </template>
+        </article>
+        <article class="feed-post" id="work-silencio">
+          <button type="button" class="feed-film" aria-label="View project: SILENCIO"><video muted loop playsinline preload="none" poster="assets/portfolio/silencio.jpg" src="assets/portfolio/silencio.mp4" aria-hidden="true"></video></button>
+          <div class="feed-caption"><h2><button class="feed-caption-title" type="button">SILENCIO</button></h2><p>Blender to Motion. Built the scene in Blender and used the previs to guide the final fashion film.</p><a class="feed-case-link" href="#use-case-plan" aria-label="View Use Cases: Plan">Plan</a></div>
+          <template class="feed-project-copy">
+            <h2>SILENCIO</h2>
+            <p>Blender to Motion. Built the scene in Blender and used the previs to guide the final fashion film.</p><a class="feed-case-link" href="#use-case-plan" aria-label="View Use Cases: Plan">Plan</a>
+          </template>
+        </article>
+      </div>
+      <div class="feed-panel feed-info" id="feed-about" role="region" aria-labelledby="feed-about-title" tabindex="0">
+        <div class="feed-info-content">
+          <img class="feed-bleed" loading="lazy" src="assets/mobile/marc-prothmann-full.jpg" width="1166" height="1747" alt="Black-and-white portrait of Marc Prothmann" draggable="false">
+          <h2 id="feed-about-title">Marc Prothmann</h2>
+          <p class="feed-role">Founder &amp; Creative Technologist</p>
+          <p>I direct films and campaigns for brands, and I build the AI software I make them with.</p>
+          <p>I started out in front of the camera as a model and later worked inside brands on their campaigns and social media. There I learned what a good set needs and how to plan content that works on the channels where your audience actually is.</p>
+          <p>Every project begins with a look at what works in your niche. We plan the content together, then I produce it in my own studio, where your product stays true to the original and you always know where AI was used.</p>
+          <p>Along the way you get an honest view on where AI can help your brand. Sometimes that is a whole film, sometimes just a few shots added to your own footage, and sometimes none at all. Teams who want to use it themselves can learn it in my workshops.</p>
+          <p>You work with me directly, from the first idea to the final file. Based in Frankfurt, working internationally. Feel free to write me, I&#x27;d love to hear about your project.</p>
+        </div>
+      </div>
+      <div class="feed-panel feed-info" id="feed-studio" role="region" aria-labelledby="feed-studio-title" tabindex="0">
+        <div class="feed-info-content">
+          <video class="feed-bleed feed-studio-video" src="assets/media/studio-loop-sd.mp4" poster="assets/media/studio-poster.webp?v=2" width="1280" height="720" muted loop playsinline preload="none" aria-label="SKINGEN STUDIO film, without sound"></video>
+          <h2 id="feed-studio-title">SKINGEN STUDIO</h2>
+          <p>No single tool could do everything a film and image studio needs today. AI was fast, but making it production ready took endless fixing. Faces drifted, products changed between frames, the camera did what it wanted, and every step lived in a different program.</p>
+          <p>SKINGEN STUDIO runs on its own software, which is developed for exactly this. It brings everything together in one app. I work with all leading image and video models side by side, and where they fall short, I fill the gaps with my own custom node-based workflows. Characters, products and locations are saved once and stay the same across a whole campaign.</p>
+          <p>The editor sits in the same app, so the film is cut, graded and finished with sound and voice right where it was made. AI agents handle routine steps in the background, and the time goes into the creative work.</p>
+          <p>You never have to learn any of it yourself. I take care of the technology, and you get the finished film.</p>
+          <section class="studio-story" aria-label="Inside the software" aria-roledescription="story">
+            <div class="studio-story-bars"><button type="button" class="studio-story-bar" aria-label="Research" style="--story-time: 14.4s"><span>Research</span></button><button type="button" class="studio-story-bar" aria-label="Planning" style="--story-time: 14.4s"><span>Planning</span></button><button type="button" class="studio-story-bar" aria-label="Casting" style="--story-time: 14.4s"><span>Casting</span></button><button type="button" class="studio-story-bar" aria-label="Production" style="--story-time: 14.4s"><span>Production</span></button></div>
+            <figure class="studio-story-slide">
+              <video src="assets/media/research-story.mp4?v=1" poster="assets/media/research-poster.webp?v=1" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
+              <figcaption><h3>Creative Intelligence</h3><p>Data from thousands of videos in your niche shows which topics, hooks and formats work, before we plan anything.</p></figcaption>
+            </figure>
+            <figure class="studio-story-slide" hidden>
+              <video src="assets/media/blender-story.mp4?v=1" poster="assets/media/blender-poster.webp?v=1" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
+              <figcaption><h3>3D Blender Preview</h3><p>Camera, lens, pose and timing are blocked in Blender before a single frame is generated.</p></figcaption>
+            </figure>
+            <figure class="studio-story-slide" hidden>
+              <video src="assets/media/casting-story.mp4?v=3" poster="assets/media/casting-poster.webp?v=3" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
+              <figcaption><h3>Character &amp; Look Sheets</h3><p>Every model gets a sheet with face, body and angles, and your products are styled on them as looks. The same person in the same outfit appears in every shot.</p></figcaption>
+            </figure>
+            <figure class="studio-story-slide" hidden>
+              <video src="assets/media/production-story.mp4?v=2" poster="assets/media/production-poster.webp?v=2" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
+              <figcaption><h3>Custom Node-Based Workflows</h3><p>Where the leading image and video models fall short, I fill the gaps with my own custom node-based workflows.</p></figcaption>
+            </figure>
+            <button type="button" class="studio-story-prev" aria-label="Previous"></button>
+            <button type="button" class="studio-story-next" aria-label="Next"></button>
+          </section>
+        </div>
+      </div>
+      <div class="feed-panel feed-info" id="feed-cases" role="region" aria-labelledby="feed-cases-title" tabindex="0">
+        <div class="feed-info-content">
+          <div id="cases-overview">
+            <div class="feed-hero">
+              <img src="assets/cases/nyc1977.jpg" alt="" decoding="sync" draggable="false">
+              <video class="feed-cases-video" src="assets/portfolio/nyc1977.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <h2 id="feed-cases-title">Ways to work<br>with me</h2>
+            </div>
+            <div class="feed-strips">
+              <details class="feed-strip" name="use-cases" data-use-case="create">
+                <summary><img src="assets/cases/uc-create-02-treppe-topaz-web.webp" alt="" decoding="sync" draggable="false"><h3>Create <span>new</span></h3></summary>
+                <div class="feed-strip-body"><p>You have an idea or a product. We make the rest.</p><ul><li>Campaign film</li><li>Product film</li><li>Commercial</li><li>Social reels</li><li>Ad creatives</li><li>Drop teaser</li><li>UGC clips with AI model</li><li>Campaign stills and editorial</li><li>E-commerce images</li><li>Your own brand model</li></ul></div>
+              </details>
+              <details class="feed-strip" name="use-cases" data-use-case="extend">
+                <summary><img src="assets/cases/uc-extend-03-reh-topaz-web.webp" alt="" decoding="sync" draggable="false"><h3>Extend <span>your shoot</span></h3></summary>
+                <div class="feed-strip-body"><p>You already have photos or footage. We build on it.</p><ul><li>Archive extension</li><li>New camera angles</li><li>New location</li><li>New outfit</li><li>Photo to motion</li><li>Missing shots</li><li>VFX in real footage</li><li>Motion transfer</li><li>Garment fix</li></ul></div>
+              </details>
+              <details class="feed-strip" name="use-cases" data-use-case="edit">
+                <summary><img src="assets/cases/uc-edit-06-brille-topaz-web.webp" alt="" decoding="sync" draggable="false"><h3>Edit <span>your footage</span></h3></summary>
+                <div class="feed-strip-body"><p>You have the material. We turn it into a finished film.</p><ul><li>Campaign and product film edit</li><li>Social and fashion edit</li><li>Teaser and trailer</li><li>Hook versions for ads</li><li>Color grading and brand look</li><li>VFX and cleanup</li><li>Upscale to 4K</li><li>Sound design and AI voice over</li></ul></div>
+              </details>
+              <details class="feed-strip" name="use-cases" data-use-case="plan">
+                <summary><img src="assets/cases/uc-plan-09-halbnah-finger-topaz-web.webp" alt="" decoding="sync" draggable="false"><h3>Plan <span>your film</span></h3></summary>
+                <div class="feed-strip-body"><p>See the film before it gets made.</p><ul><li>3D preview in Blender</li><li>Storyboard</li><li>Shot list</li><li>Pitch visuals</li><li>Casting with AI models</li><li>Look sheets</li><li>Mood film</li><li>Cost and time estimate</li></ul></div>
+              </details>
+              <details class="feed-strip" name="use-cases">
+                <summary><img src="assets/cases/uc-grow-10-auto-feld-topaz-web.webp" alt="" decoding="sync" draggable="false"><h3>Grow <span>your brand</span></h3></summary>
+                <div class="feed-strip-body"><p>Know what works and set up AI that fits your brand.</p><ul><li>What works in your niche</li><li>Competitor check</li><li>Trend research</li><li>Content plan</li><li>AI brand guide</li><li>Custom workflows</li><li>AI workflow check</li></ul></div>
+              </details>
+              <details class="feed-strip feed-strip-learn" name="use-cases">
+                <summary><img src="assets/cases/uc-learn-11-kleid-topaz-web.webp" alt="" decoding="sync" draggable="false"><h3>Learn <span class="feed-strip-red">+&#8239;Free Guides</span></h3></summary>
+                <div class="feed-learn">
+                  <h4>Workshops</h4>
+                  <p>Learn it with your team, on your own project.</p>
+                  <a class="feed-cta" href="mailto:contact@skingen.studio?subject=Workshop%20inquiry%20from%20%5Bname%20or%20team%5D&amp;body=Hi%20Marc%2C%0D%0A%0D%0AI%E2%80%99d%20like%20to%20book%20a%20workshop%20focused%20on%20%5Btopic%5D.%20Here%E2%80%99s%20what%20I%20have%20in%20mind.%0D%0A%0D%0AProject%20or%20goal%3A%20%5Bone%20or%20two%20sentences%5D%0D%0AParticipants%3A%20%5Bnumber%5D%0D%0AFormat%3A%20%5Bonline%20%2F%20on%20site%20in%20city%5D%0D%0ATiming%3A%20%5Bdate%20or%20timeframe%5D%0D%0A%0D%0ACould%20you%20let%20me%20know%20what%20would%20work%3F%0D%0A%0D%0ABest%2C%0D%0A%5BName%5D">Book a workshop</a>
+                </div>
+                <div class="feed-guides-head"><h4>Free Guides</h4><p>Step by step, with all prompts.</p></div>
+                <div class="feed-guides"><a href="training/ai-character-sheet-consistent-model.html"><img src="assets/training/guide-motion-transfer-topaz-tile.webp" alt="" loading="lazy" draggable="false"><b>Character Sheets</b><span class="feed-sr">AI Character Sheet: How to Keep One Model Consistent</span></a><a href="training/ai-product-photography-clothing.html"><img src="assets/training/guide-product-photography-topaz-tile.webp" alt="" loading="lazy" draggable="false"><b>Product Photography</b><span class="feed-sr">AI Product Photography for Clothing: From One Shirt to Product Shots</span></a><a href="training/ai-beauty-campaign-realistic-skin.html"><img src="assets/training/guide-beauty-realism-topaz-tile.webp" alt="" loading="lazy" draggable="false"><b>Beauty Realism</b><span class="feed-sr">AI Beauty Campaign: Realistic Skin That Survives Motion</span></a><a href="training/ai-fashion-gif-campaign.html"><img src="assets/training/guide-campaign-gifs-topaz-tile.webp" alt="" loading="lazy" draggable="false"><b>Campaign GIFs</b><span class="feed-sr">AI Fashion GIFs: One Product, Three Placements</span></a><a href="training/ai-motion-transfer-recast-scene.html" class="feed-guide-portrait"><img src="assets/training/guide-character-sheets-topaz-tile.webp" alt="" loading="lazy" draggable="false"><b>Motion Transfer</b><span class="feed-sr">AI Motion Transfer: Recast a Scene With Your Own Models</span></a></div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <dialog class="feed-project" aria-label="Project details">
+      <form method="dialog" class="feed-project-bar">
+        <button type="submit" class="pill feed-contact" autofocus>Back to Work</button>
+      </form>
+      <video controls muted loop playsinline preload="none"></video>
+      <img class="feed-project-img" alt="" hidden>
+      <div class="feed-project-copy"></div>
+    </dialog>
+    <div class="feed-bottom-edge" aria-hidden="true"></div>
+    <template class="feed-ending-template">
+      <p class="feed-claim"><span class="feed-sr">At the forefront of technology and visual storytelling.</span><span class="feed-ticker" aria-hidden="true"><span class="feed-ticker-group"><span>SKINGEN STUDIO</span><i></i><span>At the forefront of technology and visual storytelling</span><i></i><span>SKINGEN STUDIO</span><i></i><span>At the forefront of technology and visual storytelling</span><i></i><span>SKINGEN STUDIO</span><i></i><span>At the forefront of technology and visual storytelling</span><i></i></span><span class="feed-ticker-group"><span>SKINGEN STUDIO</span><i></i><span>At the forefront of technology and visual storytelling</span><i></i><span>SKINGEN STUDIO</span><i></i><span>At the forefront of technology and visual storytelling</span><i></i><span>SKINGEN STUDIO</span><i></i><span>At the forefront of technology and visual storytelling</span><i></i></span></span></p>
+      <footer class="feed-footer">
+        <div class="feed-inquiries">
+          <a class="feed-mail" href="mailto:contact@skingen.studio?subject=Project%20inquiry&amp;body=Hi%20Marc%2C%0D%0A%0D%0AI%E2%80%99d%20like%20to%20talk%20about%20a%20project%20for%20%5Bbrand%20or%20company%5D.%20We%E2%80%99re%20working%20on%20%5Bproject%5D%20and%20could%20use%20help%20with%20%5Bwhat%20you%20need%5D.%0D%0A%0D%0AWould%20you%20be%20up%20for%20a%20quick%20call%3F%0D%0A%0D%0ABest%2C%0D%0A%5BName%5D"><span>Business Inquiries</span><b>contact@skingen.studio</b></a>
+          <div class="feed-social"><a href="https://www.instagram.com/skingen.studio/" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/icons/instagram.svg" alt=""></a><a href="https://www.linkedin.com/in/marc-prothmann-b35720327/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="assets/icons/linkedin.svg" alt=""></a><a href="https://www.tiktok.com/@skingen.studio" target="_blank" rel="noopener" aria-label="TikTok"><img src="assets/icons/tiktok.svg" alt=""></a><a href="https://www.youtube.com/@skingen.studio" target="_blank" rel="noopener" aria-label="YouTube"><img src="assets/icons/youtube.svg" alt=""></a></div>
+        </div>
+        <div class="foot-inner">
+          <img class="logo" src="assets/logo-skingen-white.png" alt="SKINGEN STUDIO">
+          <span class="foot-meta"><a href="imprint.html">Imprint</a><a href="privacy.html">Privacy</a><a href="#cookie-settings" data-cookie-settings>Cookie settings</a><span>© 2026 SKINGEN STUDIO</span></span>
+        </div>
+      </footer>
+    </template>
+  </div>
+
 </main>
 
-<footer class="foot">
-  <span>© 2026 Marc Prothmann</span>
-  <a href="impressum.html">Impressum</a>
-  <a href="datenschutz.html">Datenschutz</a>
-</footer>
+<!-- STUDIO, KONTAKT, FUSSZEILE · beide Ansichten.
+     Auf dem Handy ein Block von genau einer Bildschirmhoehe (siehe home.css). -->
 
-<dialog class="viewer" aria-label="Work">
-  <div class="viewer-bar"><button class="viewer-close" type="button">Close</button></div>
-  <div class="viewer-stage"></div>
-  <div class="viewer-text"></div>
-</dialog>
 
-<script src="projects.js?v=20261124-fat2"></script>
-<script src="main.js?v=20261124-fat2"></script>
-</body>
+
+
+
+
+<!-- DESKTOP:START -->
+<div class="dk dv" id="dk">
+<header class="dk-head"><a class="dk-brand" href="#work" data-tab="work" aria-label="SKINGEN STUDIO"><img src="assets/logo-skingen.png" alt="SKINGEN STUDIO"></a>
+<p class="dk-label"><b>SKINGEN STUDIO</b><span>AIGC Creative Studio</span></p>
+<nav class="dk-nav" aria-label="Main"><a href="#work" data-tab="work">Work</a><a href="#use-cases" data-tab="use-cases">Use Cases</a><a href="#studio" data-tab="studio">Studio</a><a href="#about" data-tab="about">About</a></nav>
+<a class="dk-btn dk-contact" href="mailto:contact@skingen.studio?subject=Project%20inquiry&amp;body=Hi%20Marc%2C%0D%0A%0D%0AI%E2%80%99d%20like%20to%20talk%20about%20a%20project%20for%20%5Bbrand%20or%20company%5D.%20We%E2%80%99re%20working%20on%20%5Bproject%5D%20and%20could%20use%20help%20with%20%5Bwhat%20you%20need%5D.%0D%0A%0D%0AWould%20you%20be%20up%20for%20a%20quick%20call%3F%0D%0A%0D%0ABest%2C%0D%0A%5BName%5D">contact</a></header>
+<main class="dk-main" data-lenis-prevent>
+<section class="dk-p" id="dk-work" data-panel="work" aria-label="Work" data-lenis-prevent><div class="dk-j" data-layouts='{"1.20":["h",["v",["v",["h",0,1],["h",2,3]],["h",4,["h",5,6]]],["v",["h",7,8],["h",["v",9,10],["v",11,12]]]],"1.30":["v",["h",["h",["v",0,1],["v",["h",2,3],["h",4,["h",5,6]]]],["v",7,8]],["h",["h",9,10],["h",11,12]]],"1.40":["h",["v",0,1],["h",["v",2,["v",3,4]],["v",["h",5,["h",6,7]],["h",["v",8,9],["v",["h",10,11],12]]]]],"1.50":["h",["v",0,1],["v",["h",["h",2,3],4],["h",["v",["h",5,["h",6,7]],["h",8,9]],["v",["h",10,11],12]]]],"1.60":["h",["v",0,1],["h",["v",["v",2,3],["h",4,5]],["h",["v",6,7],["v",["h",["v",8,9],["v",10,11]],12]]]],"1.70":["h",["v",0,1],["h",["v",["v",2,3],["h",4,5]],["h",["v",6,7],["v",["h",["v",8,9],["v",10,11]],12]]]],"1.80":["h",["h",["v",0,1],["h",["v",2,["v",3,4]],["v",5,6]]],["h",["v",7,8],["v",9,["v",["h",10,11],12]]]],"1.90":["h",["v",["h",0,1],["v",2,3]],["h",["v",4,5],["v",["h",6,["h",7,["v",8,9]]],["h",10,["h",11,12]]]]],"2.00":["h",["v",0,1],["h",["v",2,["h",["v",3,4],5]],["v",["h",6,["h",7,["v",8,9]]],["h",10,["h",11,12]]]]],"2.10":["h",["v",0,1],["h",["v",2,["h",["v",3,4],5]],["v",["h",6,["h",7,["v",8,9]]],["h",10,["h",11,12]]]]],"2.20":["h",["v",["h",0,1],["h",2,3]],["h",["v",4,["h",5,6]],["h",["v",7,8],["v",9,["v",["h",10,11],12]]]]],"2.30":["v",["h",0,["h",1,["h",["h",["v",2,3],["h",4,5]],6]]],["h",["h",["h",["h",7,8],9],10],["h",11,12]]],"2.40":["h",["v",["h",0,["h",1,["v",2,3]]],["h",4,["h",5,["h",6,7]]]],["h",["v",8,9],["v",["h",10,11],12]]],"2.50":["h",["v",["h",0,["h",1,["v",2,3]]],["h",4,["h",5,["h",6,7]]]],["h",["v",8,9],["v",["h",10,11],12]]],"2.60":["h",["h",["v",0,1],["h",["v",["h",2,3],["h",4,5]],["v",["h",6,7],8]]],["h",["v",9,10],["v",11,12]]],"2.70":["h",["h",["v",0,1],["h",["v",["h",2,3],["h",4,5]],["v",["h",6,7],8]]],["h",["v",9,10],["v",11,12]]],"2.80":["h",["v",0,1],["h",["v",["h",2,3],["h",4,["h",5,6]]],["h",["h",["v",7,8],["v",9,10]],["v",11,12]]]],"2.90":["h",["h",["v",["h",0,1],2],["v",3,4]],["h",["v",["h",5,["h",6,7]],["h",8,9]],["v",["h",10,11],12]]],"3.00":["h",["h",["v",["h",0,1],2],["v",3,4]],["h",["v",["h",5,["h",6,7]],["h",8,9]],["v",["h",10,11],12]]]}'><div class="dk-c" data-ar="0.6667"><button type="button" class="dk-open" data-img="assets/portfolio/floral-1.jpg" aria-label="View: Floral Beauty I"><img src="assets/portfolio/floral-1.jpg" alt="Floral Beauty I" loading="lazy" decoding="async" draggable="false"></button><template class="dk-copy"><h2>Floral Beauty I</h2>
+            <p>Extended the beauty editorial with a sculptural coral flower headpiece and a new background.</p><a class="feed-case-link" href="#use-case-extend" aria-label="View Use Cases: Extend">Extend</a></template></div><div class="dk-c" data-ar="0.5625"><button type="button" class="dk-open" data-src="assets/portfolio/genjutsu-boltao-4-looks.mp4" data-poster="assets/portfolio/genjutsu-boltao-4-looks.jpg" aria-label="Play: BOLTAO Concept"><video class="dk-auto" src="assets/portfolio/genjutsu-boltao-4-looks-tile.mp4" poster="assets/portfolio/genjutsu-boltao-4-looks.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></button><template class="dk-copy"><h2>BOLTAO Concept</h2>
+            <p>Created a fisheye fashion film featuring four looks. Independent concept. No affiliation with BOLTAO.</p><a class="feed-case-link" href="#use-case-create" aria-label="View Use Cases: Create">Create</a></template></div><div class="dk-c" data-ar="1.7778"><button type="button" class="dk-open" data-src="assets/portfolio/hero-film.mp4" data-poster="assets/portfolio/hero-film.jpg" aria-label="Play: Vivienne Westwood 2008 Summer Concept Film"><video class="dk-auto" src="assets/portfolio/hero-film-tile.mp4" poster="assets/portfolio/hero-film.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></button><template class="dk-copy"><h2>Vivienne Westwood 2008 Summer Concept Film</h2>
+            <p>Created a white-studio fashion film inspired by Vivienne Westwood’s summer 2008 runway styling. Independent concept. No affiliation with Vivienne Westwood.</p><a class="feed-case-link" href="#use-case-create" aria-label="View Use Cases: Create">Create</a></template></div><div class="dk-c" data-ar="1.3417"><button type="button" class="dk-open" data-src="assets/portfolio/nyc1977.mp4" data-poster="assets/portfolio/nyc1977.jpg" aria-label="Play: New York 1977 Concept"><video class="dk-auto" src="assets/portfolio/nyc1977.mp4" poster="assets/portfolio/nyc1977.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></button><template class="dk-copy"><h2>New York 1977 Concept</h2>
+            <p>Recast a dance clip in 1977 New York while keeping the original choreography. Independent concept.</p><a class="feed-case-link" href="#use-case-extend" aria-label="View Use Cases: Extend">Extend</a></template></div><div class="dk-c" data-ar="0.7453"><button type="button" class="dk-open" data-src="assets/portfolio/genjutsu-breakfast-club-recast-cropped.mp4" data-poster="assets/portfolio/genjutsu-breakfast-club-recast-cropped.jpg" aria-label="Play: LOEWE Concept"><video class="dk-auto" src="assets/portfolio/genjutsu-breakfast-club-recast-cropped-tile.mp4" poster="assets/portfolio/genjutsu-breakfast-club-recast-cropped.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></button><template class="dk-copy"><h2>LOEWE Concept</h2>
+            <p>Recast the Breakfast Club dance scene with new models and LOEWE styling. Independent concept. No affiliation with LOEWE.</p><a class="feed-case-link" href="#use-case-extend" aria-label="View Use Cases: Extend">Extend</a></template></div><div class="dk-c" data-ar="0.5625"><button type="button" class="dk-open" data-img="assets/portfolio/baizo-still-2-topaz.webp" aria-label="View: BAIZO Editorial II"><img src="assets/portfolio/baizo-still-2-topaz.webp" alt="BAIZO Editorial II" loading="lazy" decoding="async" draggable="false"></button><template class="dk-copy"><h2>BAIZO Editorial II</h2>
+            <p>Created a campaign still around BAIZO’s zebra-print tote. Commissioned by BAIZO.</p><a class="feed-case-link" href="#use-case-create" aria-label="View Use Cases: Create">Create</a></template></div><div class="dk-c" data-ar="0.5625"><button type="button" class="dk-open" data-img="assets/portfolio/baizo-still-1-topaz.webp" aria-label="View: BAIZO Editorial I"><img src="assets/portfolio/baizo-still-1-topaz.webp" alt="BAIZO Editorial I" loading="lazy" decoding="async" draggable="false"></button><template class="dk-copy"><h2>BAIZO Editorial I</h2>
+            <p>Created a campaign still with olive styling and a mint set. Commissioned by BAIZO.</p><a class="feed-case-link" href="#use-case-create" aria-label="View Use Cases: Create">Create</a></template></div><div class="dk-c" data-ar="0.5625"><button type="button" class="dk-open" data-src="assets/portfolio/feisty-bw-edit.mp4" data-poster="assets/portfolio/feisty-bw-edit.jpg" aria-label="Play: FEISTY B/W Edit"><video class="dk-auto" src="assets/portfolio/feisty-bw-edit-tile.mp4" poster="assets/portfolio/feisty-bw-edit.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></button><template class="dk-copy"><h2>FEISTY B/W Edit</h2>
+            <p>Recast my own phone footage into a black-and-white portrait edit. Independent music edit. No affiliation with the artists.</p><a class="feed-case-link" href="#use-case-extend" aria-label="View Use Cases: Extend">Extend</a></template></div><div class="dk-c" data-ar="1.0000"><button type="button" class="dk-open" data-src="assets/portfolio/fat-ice-race-clean.mp4" data-poster="assets/portfolio/fat-ice-race-clean.jpg" aria-label="Play: FAT Ice Race Edit"><video class="dk-auto" src="assets/portfolio/fat-ice-race-clean-tile.mp4" poster="assets/portfolio/fat-ice-race-clean.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></button><template class="dk-copy"><h2>FAT Ice Race Edit</h2>
+            <p>Cut race footage and AI mascot shots into a VHS-style edit. Independent edit. No affiliation with FAT Ice Race.</p><a class="feed-case-link" href="#use-case-edit" aria-label="View Use Cases: Edit">Edit</a></template></div><div class="dk-c" data-ar="1.3333"><button type="button" class="dk-open" data-src="assets/portfolio/dior-pre-fall-clean.mp4" data-poster="assets/portfolio/dior-pre-fall-clean.jpg" aria-label="Play: Dior Pre-Fall Fashion Edit"><video class="dk-auto" src="assets/portfolio/dior-pre-fall-clean-tile.mp4" poster="assets/portfolio/dior-pre-fall-clean.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></button><template class="dk-copy"><h2>Dior Pre-Fall Fashion Edit</h2>
+            <p>Cut a fashion study around a Dior Pre-Fall look. Independent concept. No affiliation with Dior.</p><a class="feed-case-link" href="#use-case-edit" aria-label="View Use Cases: Edit">Edit</a></template></div><div class="dk-c" data-ar="0.6667"><button type="button" class="dk-open" data-img="assets/portfolio/floral-5.jpg" aria-label="View: Floral Beauty V"><img src="assets/portfolio/floral-5.jpg" alt="Floral Beauty V" loading="lazy" decoding="async" draggable="false"></button><template class="dk-copy"><h2>Floral Beauty V</h2>
+            <p>Extended the beauty series with graphic blue eyeliner and an open-sky setup.</p><a class="feed-case-link" href="#use-case-extend" aria-label="View Use Cases: Extend">Extend</a></template></div><div class="dk-c" data-ar="0.6706"><button type="button" class="dk-open" data-img="assets/portfolio/floral-2.jpg" aria-label="View: Floral Beauty II"><img src="assets/portfolio/floral-2.jpg" alt="Floral Beauty II" loading="lazy" decoding="async" draggable="false"></button><template class="dk-copy"><h2>Floral Beauty II</h2>
+            <p>Extended the beauty series with a sculptural pink flower collar and created the dress and background.</p><a class="feed-case-link" href="#use-case-extend" aria-label="View Use Cases: Extend">Extend</a></template></div><div class="dk-c" data-ar="1.7778"><button type="button" class="dk-open" data-src="assets/portfolio/silencio.mp4" data-poster="assets/portfolio/silencio.jpg" aria-label="Play: SILENCIO"><video class="dk-auto" src="assets/portfolio/silencio.mp4" poster="assets/portfolio/silencio.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></button><template class="dk-copy"><h2>SILENCIO</h2>
+            <p>Blender to Motion. Built the scene in Blender and used the previs to guide the final fashion film.</p><a class="feed-case-link" href="#use-case-plan" aria-label="View Use Cases: Plan">Plan</a></template></div></div></section>
+<section class="dk-p" id="dk-use-cases" data-panel="use-cases" aria-label="Use Cases" data-lenis-prevent><div class="dk-cases">
+            <div class="feed-hero">
+              <img src="assets/cases/nyc1977.jpg" alt="" decoding="sync" draggable="false">
+              <video class="feed-cases-video dk-auto" muted loop playsinline preload="none" aria-hidden="true"><source src="assets/portfolio/nyc1977-hero-wide.mp4" type="video/mp4" media="(min-width: 1200px) and (min-aspect-ratio: 5/4)"><source src="assets/portfolio/nyc1977.mp4" type="video/mp4"></video>
+              <h2>Ways to work<br>with me</h2>
+            </div>
+            <div class="feed-strips">
+              <details class="feed-strip" name="use-cases" data-use-case="create">
+                <summary><img src="assets/cases/uc-create-02-treppe-topaz-web.webp" alt="" decoding="sync" draggable="false"><h3>Create <span>new</span></h3></summary>
+                <div class="feed-strip-body"><p>You have an idea or a product. We make the rest.</p><ul><li>Campaign film</li><li>Product film</li><li>Commercial</li><li>Social reels</li><li>Ad creatives</li><li>Drop teaser</li><li>UGC clips with AI model</li><li>Campaign stills and editorial</li><li>E-commerce images</li><li>Your own brand model</li></ul></div>
+              </details>
+              <details class="feed-strip" name="use-cases" data-use-case="extend">
+                <summary><img src="assets/cases/uc-extend-03-reh-topaz-web.webp" alt="" decoding="sync" draggable="false"><h3>Extend <span>your shoot</span></h3></summary>
+                <div class="feed-strip-body"><p>You already have photos or footage. We build on it.</p><ul><li>Archive extension</li><li>New camera angles</li><li>New location</li><li>New outfit</li><li>Photo to motion</li><li>Missing shots</li><li>VFX in real footage</li><li>Motion transfer</li><li>Garment fix</li></ul></div>
+              </details>
+              <details class="feed-strip" name="use-cases" data-use-case="edit">
+                <summary><img src="assets/cases/uc-edit-06-brille-topaz-web.webp" alt="" decoding="sync" draggable="false"><h3>Edit <span>your footage</span></h3></summary>
+                <div class="feed-strip-body"><p>You have the material. We turn it into a finished film.</p><ul><li>Campaign and product film edit</li><li>Social and fashion edit</li><li>Teaser and trailer</li><li>Hook versions for ads</li><li>Color grading and brand look</li><li>VFX and cleanup</li><li>Upscale to 4K</li><li>Sound design and AI voice over</li></ul></div>
+              </details>
+              <details class="feed-strip" name="use-cases" data-use-case="plan">
+                <summary><img src="assets/cases/uc-plan-09-halbnah-finger-topaz-web.webp" alt="" decoding="sync" draggable="false"><h3>Plan <span>your film</span></h3></summary>
+                <div class="feed-strip-body"><p>See the film before it gets made.</p><ul><li>3D preview in Blender</li><li>Storyboard</li><li>Shot list</li><li>Pitch visuals</li><li>Casting with AI models</li><li>Look sheets</li><li>Mood film</li><li>Cost and time estimate</li></ul></div>
+              </details>
+              <details class="feed-strip" name="use-cases">
+                <summary><img src="assets/cases/uc-grow-10-auto-feld-topaz-web.webp" alt="" decoding="sync" draggable="false"><h3>Grow <span>your brand</span></h3></summary>
+                <div class="feed-strip-body"><p>Know what works and set up AI that fits your brand.</p><ul><li>What works in your niche</li><li>Competitor check</li><li>Trend research</li><li>Content plan</li><li>AI brand guide</li><li>Custom workflows</li><li>AI workflow check</li></ul></div>
+              </details>
+              <details class="feed-strip feed-strip-learn" name="use-cases">
+                <summary><img src="assets/cases/uc-learn-11-kleid-topaz-web.webp" alt="" decoding="sync" draggable="false"><h3>Learn <span class="feed-strip-red">+&#8239;Free Guides</span></h3></summary>
+                <div class="feed-learn">
+                  <h4>Workshops</h4>
+                  <p>Learn it with your team, on your own project.</p>
+                  <a class="feed-cta" href="mailto:contact@skingen.studio?subject=Workshop%20inquiry%20from%20%5Bname%20or%20team%5D&amp;body=Hi%20Marc%2C%0D%0A%0D%0AI%E2%80%99d%20like%20to%20book%20a%20workshop%20focused%20on%20%5Btopic%5D.%20Here%E2%80%99s%20what%20I%20have%20in%20mind.%0D%0A%0D%0AProject%20or%20goal%3A%20%5Bone%20or%20two%20sentences%5D%0D%0AParticipants%3A%20%5Bnumber%5D%0D%0AFormat%3A%20%5Bonline%20%2F%20on%20site%20in%20city%5D%0D%0ATiming%3A%20%5Bdate%20or%20timeframe%5D%0D%0A%0D%0ACould%20you%20let%20me%20know%20what%20would%20work%3F%0D%0A%0D%0ABest%2C%0D%0A%5BName%5D">Book a workshop</a>
+                </div>
+                <div class="feed-guides-head"><h4>Free Guides</h4><p>Step by step, with all prompts.</p></div>
+                <div class="feed-guides"><a href="training/ai-character-sheet-consistent-model.html"><img src="assets/training/guide-motion-transfer-topaz-tile.webp" alt="" loading="lazy" draggable="false"><b>Character Sheets</b><span class="feed-sr">AI Character Sheet: How to Keep One Model Consistent</span></a><a href="training/ai-product-photography-clothing.html"><img src="assets/training/guide-product-photography-topaz-tile.webp" alt="" loading="lazy" draggable="false"><b>Product Photography</b><span class="feed-sr">AI Product Photography for Clothing: From One Shirt to Product Shots</span></a><a href="training/ai-beauty-campaign-realistic-skin.html"><img src="assets/training/guide-beauty-realism-topaz-tile.webp" alt="" loading="lazy" draggable="false"><b>Beauty Realism</b><span class="feed-sr">AI Beauty Campaign: Realistic Skin That Survives Motion</span></a><a href="training/ai-fashion-gif-campaign.html"><img src="assets/training/guide-campaign-gifs-topaz-tile.webp" alt="" loading="lazy" draggable="false"><b>Campaign GIFs</b><span class="feed-sr">AI Fashion GIFs: One Product, Three Placements</span></a><a href="training/ai-motion-transfer-recast-scene.html" class="feed-guide-portrait"><img src="assets/training/guide-character-sheets-topaz-tile.webp" alt="" loading="lazy" draggable="false"><b>Motion Transfer</b><span class="feed-sr">AI Motion Transfer: Recast a Scene With Your Own Models</span></a></div>
+              </details></div></div></section>
+<section class="dk-p" id="dk-studio" data-panel="studio" aria-label="Studio" data-lenis-prevent><div class="dk-st"><div class="dk-top"><div class="dk-film"><video class="dk-auto" src="assets/media/studio-loop-sd.mp4" poster="assets/media/studio-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+<div class="dk-txt"><h2>SKINGEN STUDIO</h2><p>No single tool could do everything a film and image studio needs today. AI was fast, but making it production ready took endless fixing. Faces drifted, products changed between frames, the camera did what it wanted, and every step lived in a different program.</p><p>SKINGEN STUDIO runs on its own software, which is developed for exactly this. It brings everything together in one app. I work with all leading image and video models side by side, and where they fall short, I fill the gaps with my own custom node-based workflows. Characters, products and locations are saved once and stay the same across a whole campaign.</p><p>The editor sits in the same app, so the film is cut, graded and finished with sound and voice right where it was made. AI agents handle routine steps in the background, and the time goes into the creative work.</p><p>You never have to learn any of it yourself. I take care of the technology, and you get the finished film.</p></div></div><div class="dk-row"><figure class="dk-s"><video class="dk-auto" src="assets/media/research-story.mp4?v=1" poster="assets/media/research-poster.webp?v=1" muted loop playsinline preload="none" aria-hidden="true"></video><span class="dk-bar"><i></i>Research</span><figcaption><h3>Creative Intelligence</h3><p>Data from thousands of videos in your niche shows which topics, hooks and formats work, before we plan anything.</p></figcaption></figure><figure class="dk-s"><video class="dk-auto" src="assets/media/blender-story.mp4?v=1" poster="assets/media/blender-poster.webp?v=1" muted loop playsinline preload="none" aria-hidden="true"></video><span class="dk-bar"><i></i>Planning</span><figcaption><h3>3D Blender Preview</h3><p>Camera, lens, pose and timing are blocked in Blender before a single frame is generated.</p></figcaption></figure><figure class="dk-s"><video class="dk-auto" src="assets/media/casting-story.mp4?v=3" poster="assets/media/casting-poster.webp?v=3" muted loop playsinline preload="none" aria-hidden="true"></video><span class="dk-bar"><i></i>Casting</span><figcaption><h3>Character &amp; Look Sheets</h3><p>Every model gets a sheet with face, body and angles, and your products are styled on them as looks. The same person in the same outfit appears in every shot.</p></figcaption></figure><figure class="dk-s"><video class="dk-auto" src="assets/media/production-story.mp4?v=2" poster="assets/media/production-poster.webp?v=2" muted loop playsinline preload="none" aria-hidden="true"></video><span class="dk-bar"><i></i>Production</span><figcaption><h3>Custom Node-Based Workflows</h3><p>Where the leading image and video models fall short, I fill the gaps with my own custom node-based workflows.</p></figcaption></figure></div></div></section>
+<section class="dk-p" id="dk-about" data-panel="about" aria-label="About" data-lenis-prevent><div class="dk-ab"><div class="dk-pt" style="aspect-ratio:0.6674"><img src="assets/mobile/marc-prothmann-full.jpg" alt="Black-and-white portrait of Marc Prothmann" loading="lazy" draggable="false"></div>
+<div class="dk-txt"><div><h2>Marc Prothmann</h2><p class="dk-role">Founder &amp; Creative Technologist</p><p>I direct films and campaigns for brands, and I build the AI software I make them with.</p><p>I started out in front of the camera as a model and later worked inside brands on their campaigns and social media. There I learned what a good set needs and how to plan content that works on the channels where your audience actually is.</p><p>Every project begins with a look at what works in your niche. We plan the content together, then I produce it in my own studio, where your product stays true to the original and you always know where AI was used.</p><p>Along the way you get an honest view on where AI can help your brand. Sometimes that is a whole film, sometimes just a few shots added to your own footage, and sometimes none at all. Teams who want to use it themselves can learn it in my workshops.</p><p>You work with me directly, from the first idea to the final file. Based in Frankfurt, working internationally. Feel free to write me, I&#x27;d love to hear about your project.</p></div></div></div></section>
+</main>
+<div class="dk-bottom"><div class="dk-tick" aria-hidden="true"><div><span>SKINGEN STUDIO</span><i></i><span>At the forefront of technology and visual storytelling</span><i></i><span>SKINGEN STUDIO</span><i></i><span>At the forefront of technology and visual storytelling</span><i></i><span>SKINGEN STUDIO</span><i></i><span>At the forefront of technology and visual storytelling</span><i></i><span>SKINGEN STUDIO</span><i></i><span>At the forefront of technology and visual storytelling</span><i></i><span>SKINGEN STUDIO</span><i></i><span>At the forefront of technology and visual storytelling</span><i></i><span>SKINGEN STUDIO</span><i></i><span>At the forefront of technology and visual storytelling</span><i></i><span>SKINGEN STUDIO</span><i></i><span>At the forefront of technology and visual storytelling</span><i></i><span>SKINGEN STUDIO</span><i></i><span>At the forefront of technology and visual storytelling</span><i></i></div></div>
+<footer class="dk-foot"><img src="assets/logo-skingen-white.png" alt="SKINGEN STUDIO"><a class="dk-mail" href="mailto:contact@skingen.studio?subject=Project%20inquiry&amp;body=Hi%20Marc%2C%0D%0A%0D%0AI%E2%80%99d%20like%20to%20talk%20about%20a%20project%20for%20%5Bbrand%20or%20company%5D.%20We%E2%80%99re%20working%20on%20%5Bproject%5D%20and%20could%20use%20help%20with%20%5Bwhat%20you%20need%5D.%0D%0A%0D%0AWould%20you%20be%20up%20for%20a%20quick%20call%3F%0D%0A%0D%0ABest%2C%0D%0A%5BName%5D"><span>Business Inquiries</span><b>contact@skingen.studio</b></a><span class="dk-soc"><a href="https://www.instagram.com/skingen.studio/" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/icons/instagram.svg" alt=""></a><a href="https://www.linkedin.com/in/marc-prothmann-b35720327/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="assets/icons/linkedin.svg" alt=""></a><a href="https://www.tiktok.com/@skingen.studio" target="_blank" rel="noopener" aria-label="TikTok"><img src="assets/icons/tiktok.svg" alt=""></a><a href="https://www.youtube.com/@skingen.studio" target="_blank" rel="noopener" aria-label="YouTube"><img src="assets/icons/youtube.svg" alt=""></a></span>
+<span class="dk-meta"><a href="imprint.html">Imprint</a><a href="privacy.html">Privacy</a><a href="#cookie-settings" data-cookie-settings>Cookie settings</a><span>&#169; 2026 SKINGEN STUDIO</span></span></footer></div>
+<dialog class="feed-project dk-lb" aria-label="Project details"><form method="dialog" class="feed-project-bar"><button type="submit" class="pill feed-contact dk-lb-x">Back to Work</button></form><div class="dk-lb-in"></div><div class="feed-project-copy"></div></dialog>
+</div>
+<!-- DESKTOP:END -->
+
+
+  </body>
 </html>

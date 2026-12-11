@@ -1,0 +1,51 @@
+/* Artikelseiten als Story Slides. */
+body.art { background: #fff; }
+.art .feed-header { z-index: 20; }
+.art .feed-nav a { display: grid; place-items: center; min-height: 44px; font-size: clamp(10px, 3vw, 12px); white-space: nowrap; }
+.art .feed-nav::after { transform: translateX(100%); }
+.art .feed-brand { display: grid; }
+.art main { background: #fff; overflow: clip; }
+.art article { max-width: 760px; margin: 0 auto; }
+.art article img, .art article video { display: block; width: 100%; height: auto; }
+.art .back { display: block; padding: 16px 20px; font-size: 12px; }
+.art h1 { margin: 0 0 10px; font: 900 clamp(34px, 9.6vw, 56px)/1 var(--wide); letter-spacing: -.02em; }
+.art .ht { padding: 20px; }
+.art .kt, .art .by { font-size: 11px; opacity: .65; }
+.art .by a { text-decoration: underline; }
+.art .sl { display: flex; flex-direction: column; justify-content: center; min-height: min(82svh, 720px); padding: 56px 20px; scroll-margin-top: 92px; }
+.art .sl:nth-of-type(odd):not(.faq) { background: #000; color: #fff; }
+.art h2 { margin: 6px 0 22px; font: 900 clamp(34px, 9.4vw, 52px)/1 var(--wide); letter-spacing: -.02em; overflow-wrap: break-word; hyphens: manual; }
+.art h3 { margin: 22px 0 6px; font: 900 18px/1.25 var(--wide); }
+.art .sl p, .art .sl li { font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+.art .sl p + p, .art .sl p + ul, .art .sl ul + p { margin-top: 12px; }
+.art .sl .kt { font-size: 11px; }
+.art .sl ul { margin: 0; padding: 0; list-style: none; }
+.art .sl li { padding: 11px 0; border-top: 1px solid #8886; }
+.art .sl img, .art .sl video { width: calc(100% + 40px); max-width: none; margin: 18px -20px; }
+.art .sl .kt + h2 { margin-top: 4px; }
+.art .sh h2 { font-size: 13px; letter-spacing: 0; }
+.art .sh p { font: 900 clamp(24px, 7vw, 36px)/1.15 var(--wide) !important; }
+.art .pr { margin: 14px 0; border: 1px solid #8889; border-radius: 12px; padding: 0 14px; }
+.art .pr summary { min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12px; font-weight: 700; cursor: pointer; list-style: none; }
+.art .pr summary::-webkit-details-marker { display: none; }
+.art .pr summary::after { content: "+"; font: 900 22px/1 var(--wide); }
+.art .pr[open] summary::after { content: "\2212"; }
+.art .sl .pr p { padding-bottom: 14px; font-size: 12.5px; user-select: text; -webkit-user-select: text; }
+.art .toc { padding: 32px 20px; font-size: 13px; }
+.art .toc ol { margin: 12px 0 0; padding-left: 26px; }
+.art .toc li { padding: 5px 0; }
+.art .cta { display: flex; justify-content: space-between; align-items: center; margin: 16px 20px; min-height: 52px; padding: 0 16px; border-radius: 12px; background: #000; color: #fff; }
+.art .cta span { display: flex; align-items: center; gap: 9px; font: 900 15px var(--wide); }
+.art .cta span img { width: 15px; filter: invert(1); }
+.art .cta small { font-size: 11px; opacity: .8; }
+.art .au { display: flex; gap: 14px; align-items: center; padding: 24px 20px; }
+.art .au img { width: 64px; height: 64px; flex: none; border-radius: 50%; object-fit: cover; object-position: 50% 35%; }
+.art .au p { font-size: 12px; line-height: 1.5; } .art .au b { display: block; }
+.art .nx { padding: 8px 20px 48px; }
+.art .nx a { display: flex; justify-content: space-between; gap: 16px; padding: 15px 0; border-top: 1px solid #ddd; font: 900 17px/1.2 var(--wide); }
+.art .nx b { display: block; margin-bottom: 10px; font-size: 12px; }
+
+/* FAQ am Ende ohne Fuellhoehe, Buttons eng am Inhalt. */
+.art #faq { min-height: 0; padding-bottom: 28px; }
+.art .cta { margin: 20px; }
+.art #faq + .cta { margin-top: 4px; }

@@ -1,0 +1,417 @@
+/* SKINGEN STUDIO · Startseite
+   Eine Seite, zwei Ansichten. Das Skript ganz oben in index.html setzt auf
+   <html> die Klasse is-m (Handy) oder is-d (Desktop und iPad) und tauscht sie
+   beim Aendern der Fenstergroesse sofort, ohne Neuladen.
+   .dv = nur Desktop/iPad (Karussell aus site.css), .mv = nur Handy.
+   #tail (Studio, Kontakt, Fusszeile) teilen sich beide Ansichten.
+   Diese Datei stammt aus der Handy-Fassung (frueher m/index.html). */
+
+html.is-m .dv{display:none!important;}
+html:not(.is-m) .mv{display:none!important;}
+
+  /* ===== SkinGen App Design System (aus 03_SkinGen_Tool/app) ===== */
+  :root{
+    --ink:#000; --ink2:#000; --ink3:#000;
+    --line:#ececec; --line2:#f1f1f1; --chip:#f4f4f5;
+    --app-bg:#e9eaec; --panel:#ffffff;
+    --ui-font:'Nunito Sans',-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Helvetica,Arial,sans-serif;
+    /* Terminal-Schrift: SF Mono (Apple Terminal, Profil "Basic"), mit Fallback-Kette */
+    --mono-font:'SF Mono',SFMono-Regular,ui-monospace,Menlo,Monaco,'Cascadia Mono','Roboto Mono','Courier New',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;border-radius:0;}
+  /* Monospace (Terminal-Schrift) durchgaengig — Hero und Topbar behalten Nunito Sans */
+  html,body,body *{font-family:var(--mono-font)!important;font-weight:600!important;}
+  /* Hero und Topbar behalten Nunito Sans Black */
+  .mv .hero,.mv .hero *,nav.top,nav.top *,
+  .dhero .masthead,.dhero .masthead *,.dhero .claim,.dhero .claim *{font-family:var(--ui-font)!important;font-weight:900!important;}
+  .dot{border-radius:50%;}
+  html{scrollbar-width:none;}
+  /* Desktop scrollt weich ueber Lenis (site.js), die Handy-Ansicht nativ. */
+  html.is-m{scroll-behavior:smooth;}
+  html.is-scrolling{scrollbar-width:thin;scrollbar-color:rgba(26,26,26,.24) transparent;}
+  html.is-m body{
+    font-family:var(--ui-font);
+    color:var(--ink); background:var(--app-bg); -webkit-font-smoothing:antialiased; line-height:1.5;
+    width:100%;overflow-x:hidden;scrollbar-width:none;-ms-overflow-style:none;
+  }
+  html::-webkit-scrollbar, body::-webkit-scrollbar{width:0;height:0;background:transparent;}
+  html.is-scrolling::-webkit-scrollbar{width:8px;height:8px;}
+  html.is-scrolling::-webkit-scrollbar-thumb{background:rgba(26,26,26,.24);border-radius:999px;}
+  html.is-scrolling::-webkit-scrollbar-track{background:transparent;}
+
+  .label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);}
+
+  .wrap{width:100%;max-width:none;margin:0;}
+  /* 28 unten + 28 oben = 56, plus die 14px margin-top von h2.sec ergibt den
+     Sprung von 70px, den auch Hero -> Lookbook hat (dort traegt nur #work
+     Padding, weil .hero ein randloses div ist). So ist der Rhythmus zwischen
+     allen Sektionen gleich. */
+  .mv section,#tail section{background:var(--panel);border:none;padding:28px clamp(24px,4vw,72px);position:relative;}
+  h2.sec{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;margin:14px 0 26px;color:var(--ink2);font-weight:600;}
+  /* Terminal-Cursor: Unterstrich hinter jeder Ueberschrift ausserhalb des Heros.
+     Per ::after, damit er nicht im Text steht (Screenreader/Suche ignorieren ihn). */
+  h2.sec::after{content:'_';margin-left:.12em;}
+
+  /* ===== 0 · Topbar (SKINGEN-Muster aus Topbar.jsx) ===== */
+  nav.top{position:fixed;top:0;left:0;right:0;width:auto;z-index:50;background:transparent;border-bottom:none;}
+  nav.top::before{content:'';position:absolute;inset:0 0 auto 0;height:116px;pointer-events:none;
+    background:none;}
+  .top-inner{position:relative;z-index:1;width:100%;max-width:none;margin:0;display:flex;align-items:center;gap:24px;
+    padding:18px clamp(24px,4vw,72px);}
+  nav.top .logo{display:block;height:30px;width:auto;
+    transition:opacity .28s ease,transform .28s ease;}
+  .top-nav{display:flex;align-items:center;gap:24px;margin-left:auto;}
+  .top-nav a{font-size:14.5px;color:var(--ink);text-decoration:none;cursor:pointer;padding-bottom:3px;
+    text-shadow:none;transition:opacity .28s ease,transform .28s ease;}
+  .top-nav a.active{color:var(--ink);font-weight:600;}
+  .top-nav a.studio{position:relative;min-width:86px;height:38px;display:grid;place-items:center;background:var(--ink);
+    color:#fff;font-weight:600;padding:0 16px;border:none;border-radius:999px;text-shadow:none;
+    box-shadow:none;font-size:14.5px;line-height:1;
+    overflow:hidden;transition:min-width .32s ease,width .32s ease,padding .32s ease,font-size .18s ease,transform .28s ease;}
+  .top-nav a.studio .ic-mail{position:absolute;left:50%;top:50%;
+    transform:translate(-50%,-50%) scale(.72);width:18px;height:18px;
+    opacity:0;pointer-events:none;transition:opacity .18s ease,transform .32s ease;}
+  .top-nav a.studio .label-txt{transition:opacity .18s ease;}
+  body.is-scrolled nav.top .logo,
+  body.is-scrolled .top-nav a:not(.studio){opacity:0;pointer-events:none;transform:translateY(-8px);}
+  body.is-scrolled .top-nav a.studio{min-width:44px;width:44px;height:44px;padding:0;font-size:0;transform:translateY(0);}
+  body.is-scrolled .top-nav a.studio .ic-mail{opacity:1;transform:translate(-50%,-50%) scale(1);}
+  body.is-scrolled .top-nav a.studio .label-txt{opacity:0;}
+  body.is-scrolled nav.top::before{opacity:0;}
+
+  /* ===== 1 · Hero ===== */
+  .mv .hero{position:relative;width:100%;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#111;}
+  .hero-img{position:absolute;inset:0;
+    background:url('mobile/hero-loop-poster.jpg') center center / cover no-repeat;}
+  .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+    pointer-events:none;}
+  @media (prefers-reduced-motion:reduce){.hero-video{display:none;}}
+  .hero-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;
+    padding:52px clamp(24px,4vw,72px);background:none;}
+  .usp{color:#000;width:100%;max-width:none;line-height:1.12;font-weight:600;letter-spacing:0;}
+  .usp small{display:block;font-size:15px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;
+    opacity:1;margin-bottom:16px;}
+  /* Studio-Name kraeftig, Zusatz zurueckgenommen — die globale
+     font-weight:900!important-Regel macht <b> wirkungslos, daher via Deckkraft */
+  .usp small b{opacity:1;letter-spacing:.14em;}
+  .usp small .kicker-dot{opacity:.62;margin:0 .62em 0 .42em;letter-spacing:0;}
+  .usp small .kicker-sub{opacity:.62;letter-spacing:.16em;}
+  .usp-line{display:block;width:100%;font-size:1.55vw;line-height:1.12;
+    white-space:nowrap;text-align:left;}
+
+  /* Der Hero ist ein randloses div ohne Padding — #work traegt die Luecke
+     zu ihm daher allein und behaelt oben die vollen 56px. */
+  #work{padding-top:56px;}
+
+  /* ===== 2 · Lookbook Masonry ===== */
+  /* Reihen-Layout: pro Reihe gleiche Hoehe, jedes Medium VOLLSTAENDIG sichtbar.
+     Kein Beschnitt — die Kachel folgt dem Seitenverhaeltnis des Mediums. */
+  .masonry{display:flex;flex-direction:column;gap:14px;}
+  /* Jede Reihe ist gleich hoch; die Spaltenbreiten ergeben sich aus den
+     Seitenverhaeltnissen, damit jedes Medium VOLLSTAENDIG und unbeschnitten
+     auf gemeinsamer Hoehe steht. Faktor = Seitenverhaeltnis (b/h).
+     Bild 2:3 = 0.667 | Bild 1012x1800 = 0.562 | Film 16:9 = 1.778 */
+  .row{display:grid;gap:14px;align-items:start;}
+  .row--a{grid-template-columns:0.562fr 0.562fr 1.778fr;}
+  /* Reihe b: der breite Campaign-Film links, ein einzelnes Hochformat rechts.
+     Die Reihe laeuft hoeher als a und c — der Film ist der Anker der Seite.
+     Faktor bleibt das echte Seitenverhaeltnis (16:9 = 1.778 | Bild = 0.562),
+     damit nichts beschnitten wird. */
+  .row--b{grid-template-columns:1.778fr 0.562fr;}
+  /* Reihe c: drei Hochformate, der zweite Campaign-Film schliesst rechts ab. */
+  .row--c{grid-template-columns:0.667fr 0.667fr 0.671fr 1.778fr;}
+  .cell{position:relative;width:100%;margin:0;border:1px solid var(--line);
+    background:transparent;overflow:hidden;line-height:0;}
+  /* Medium fuellt die Kachel exakt aus, ohne Beschnitt */
+  .cell img,.cell video{display:block;width:100%;height:auto;}
+  /* Platzhalter fuer noch fehlendes 16:9-Video */
+  .cell--placeholder{background:var(--chip);border-style:dashed;border-color:#d8d8dc;}
+  .cell--placeholder .ph-box{width:100%;aspect-ratio:16/9;display:grid;place-items:center;
+    color:var(--ink3);font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+    line-height:1.7;text-align:center;}
+  .cell--placeholder .badge-vid,
+  .cell--placeholder .sound{opacity:.4;}
+  .cell--placeholder:hover img,.cell--placeholder:hover video{transform:none;}
+  .cell figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 13px;color:#fff;line-height:1.25;
+    font-size:11px;letter-spacing:.07em;text-transform:uppercase;
+    background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,.18) 55%,rgba(0,0,0,0));
+    opacity:0;transform:translateY(4px);
+    transition:opacity .34s cubic-bezier(.2,.8,.2,1),transform .34s cubic-bezier(.2,.8,.2,1);
+    pointer-events:none;}
+  .cell:hover figcaption{opacity:1;transform:translateY(0);}
+  .cell img,.cell video{transition:transform .6s cubic-bezier(.2,.8,.2,1);}
+  .cell:hover img,.cell:hover video{transform:scale(1.035);}
+  .badge-vid{position:absolute;top:10px;left:10px;z-index:2;height:32px;padding:0 12px 0 10px;
+    border-radius:999px;background:#000;
+    color:#fff;font-size:10.5px;letter-spacing:.09em;line-height:1;
+    display:inline-flex;align-items:center;gap:6px;}
+  .badge-vid svg{width:11px;height:11px;display:block;flex:none;}
+  .cell--film{cursor:pointer;}
+  .cell--film .sound{position:absolute;top:10px;right:10px;z-index:2;width:32px;height:32px;padding:0;
+    border:none;border-radius:50%;background:#000;color:#fff;cursor:pointer;
+    display:grid;place-items:center;line-height:0;
+    transition:background .25s ease,transform .2s cubic-bezier(.2,.8,.2,1);}
+  .cell--film .sound svg{width:16px;height:16px;display:block;}
+  .cell--film .sound .ic-off{display:block;}
+  .cell--film .sound .ic-on{display:none;}
+  .cell--film .sound.is-on .ic-off{display:none;}
+  .cell--film .sound.is-on .ic-on{display:block;}
+  .cell--film .sound:hover{background:#000;transform:scale(1.06);}
+  .cell--film .sound:active{transform:scale(.94);}
+  /* Tablet: Film auf volle Breite, Hochformate paarweise.
+     Mobil gilt weiterhin die URSPRUENGLICHE Reihenfolge, nicht die neue
+     Desktop-Anordnung: die Reihen loesen sich auf, .masonry wird selbst zum
+     Raster und jede Kachel bekommt ihren alten Platz per order zurueck.
+     Alt: look-05 look-04 film-01 | look-03 look-02 film-02 | look-06 film-03 look-01 */
+  @media (max-width:920px){
+    .masonry{display:grid;grid-template-columns:1fr 1fr;align-items:start;}
+    .row{display:contents;}
+    .row .cell--film{grid-column:1 / -1;}
+    /* Eine Grid-Zeile ist so hoch wie ihre hoechste Kachel. Ohne diese Regel
+       streckt sich die kuerzere Kachel auf dieselbe Hoehe, waehrend ihr Bild
+       bei height:auto stehen bleibt — darunter entsteht ein weisser Rand.
+       align-self:start laesst jede Kachel bei ihrer eigenen Bildhoehe enden. */
+    .cell{align-self:start;}
+    .cell[data-m="1"]{order:1;} .cell[data-m="2"]{order:2;} .cell[data-m="3"]{order:3;}
+    .cell[data-m="4"]{order:4;} .cell[data-m="5"]{order:5;} .cell[data-m="6"]{order:6;}
+    .cell[data-m="7"]{order:7;} .cell[data-m="8"]{order:8;} .cell[data-m="9"]{order:9;}
+  }
+  /* Handy: die Hochformate bleiben IMMER zweispaltig, nur der Film nimmt die
+     volle Breite ein. Eine einzelne Spalte macht die Bilder unnoetig gross und
+     die Seite endlos lang. */
+  /* Handy: die Hochformate bleiben IMMER zweispaltig, nur der Film nimmt die
+     volle Breite ein. Eine einzelne Spalte macht die Bilder unnoetig gross und
+     die Seite endlos lang. Die Hochformate teilen sich ein einheitliches
+     Seitenverhaeltnis, damit Nebeneinanderstehendes gleich hoch ist. */
+  @media (max-width:560px){
+    .masonry{gap:8px;}
+    .masonry{grid-template-columns:1fr 1fr;gap:8px;}
+    .row .cell--film{grid-column:1 / -1;}
+    .row .cell:not(.cell--film){aspect-ratio:2 / 3;overflow:hidden;}
+    .row .cell:not(.cell--film) img{width:100%;height:100%;object-fit:cover;}
+  }
+
+  /* ===== 3 · Offering ===== */
+  /* Kein eigenes Padding — die Sektion folgt dem globalen 56/56-Raster aus
+     der section-Regel, damit der Abstand zu Lookbook und Studio gleich ist. */
+  #offering{background:var(--panel);color:var(--ink);}
+  #offering .sec{color:var(--ink2);}
+
+  /* Kopfzeile der Sektion: Titel links, Weg-Switch in der Zeile darunter
+     mittig. Der Abstand ist die 26px aus h2.sec, damit er dem Sprung von
+     "Lookbook" zur ersten Bildreihe entspricht. */
+  .sec-head{display:grid;grid-template-columns:1fr;gap:26px;margin:14px 0 22px;}
+  .sec-head h2.sec{margin:0;justify-self:start;}
+  .sec-head .switch{justify-self:center;}
+
+  /* Weg-Switch — Pill-Muster der Topbar: aktiv schwarz, inaktiv Chip-Grau.
+     Schriftgroesse und Laufweite exakt wie h2.sec, damit der Switch neben
+     der Ueberschrift auf derselben Linie liest. */
+  .switch{display:inline-flex;gap:4px;padding:3px;background:var(--chip);border-radius:999px;}
+  .switch button{border:none;cursor:pointer;background:transparent;color:var(--ink);
+    height:24px;padding:0 12px;border-radius:999px;
+    font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;line-height:1;
+    white-space:nowrap;
+    display:inline-flex;align-items:center;justify-content:center;
+    transition:background .28s cubic-bezier(.2,.8,.2,1),color .28s cubic-bezier(.2,.8,.2,1),transform .2s cubic-bezier(.2,.8,.2,1);}
+  .switch button:hover:not(.is-on){background:#e6e6e8;}
+  .switch button:active{transform:scale(.97);}
+  .switch button.is-on{background:var(--ink);color:#fff;}
+
+  /* Beschreibsatz zum gewaehlten Weg */
+  .way-desc{font-size:15.5px;line-height:1.6;max-width:78ch;min-height:52px;
+    margin:0 auto 40px;text-align:center;}
+  .way-desc b{font-weight:600;}
+  .way-desc .fade{display:inline-block;animation:fade .38s cubic-bezier(.2,.8,.2,1);}
+  @keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+
+  /* Angebots-Karten — heller Kachel-Stil: Chip-Grau, feine Linie,
+     ruhiger Hover ohne Scale. */
+  .offer-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;border:none;}
+  .card{position:relative;border:1px solid var(--line);background:var(--chip);
+    border-radius:26px;padding:34px 34px 30px;
+    display:flex;flex-direction:column;
+    transition:transform .42s cubic-bezier(.2,.8,.2,1),border-color .42s ease;}
+  .card:hover{transform:translateY(-6px);border-color:#d8d8dc;}
+
+  .card h3{font-size:clamp(18px,1.35vw,22px);line-height:1.15;
+    margin:0 0 14px;letter-spacing:-.01em;}
+  /* Der praegende Satz */
+  .card .price{font-size:14.5px;line-height:1.6;margin-bottom:14px;}
+  /* Stichpunkte: Gedankenstrich als ::before, wie in den Weg-Kacheln */
+  .card ul{list-style:none;padding:0;margin:0;}
+  .card ul li{font-size:13.5px;line-height:1.55;padding-left:16px;position:relative;
+    margin-bottom:3px;opacity:.72;}
+  .card ul li::before{content:'\2013';position:absolute;left:0;opacity:.5;}
+
+  /* Kopfzeile der Karte: Titel links, Switch rechts daneben auf einer Linie.
+     min-height in Switch-Hoehe, damit die Kopfzeile der Pilot-Karte ohne
+     Switch genauso hoch ist und beide Saetze auf derselben Linie beginnen. */
+  .card .head{display:flex;align-items:center;justify-content:space-between;
+    gap:16px;flex-wrap:wrap;min-height:42px;margin-bottom:14px;}
+  .card .head h3{margin:0;}
+
+  /* Innerer Switch der Campaign-Karte — gleiches Mass wie der Weg-Switch
+     oben, nur heller. */
+  .switch--inner{background:#e4e4e6;flex:none;}
+  .switch--inner button:hover:not(.is-on){background:#dcdcde;}
+
+  /* ===== 4 · Studio ===== */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:84px;align-items:center;}
+  .about .pf{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;
+    border:1px solid var(--line);border-style:dashed;border-color:#d8d8dc;background:var(--chip);
+    display:grid;place-items:center;color:var(--ink3);font-size:12px;letter-spacing:.1em;
+    text-transform:uppercase;line-height:1.7;text-align:center;}
+  .about .pf video{display:block;width:100%;height:100%;object-fit:cover;}
+  /* Mit echtem Video: kein gestrichelter Platzhalter-Rahmen, dunkler Grund waehrend des Ladens */
+  /* Mit echtem Video: gar kein Rahmen — das Bild soll die Kachel randlos fuellen. */
+  .about .pf.has-video{border:none;background:#111;}
+  @media (prefers-reduced-motion:reduce){.about .pf video{display:none;}}
+  .about .txt p{font-size:15px;color:#000;margin-bottom:15px;max-width:none;}
+  .about .txt p.lead{font-size:17px;}
+
+  /* ===== 5 · Contact ===== */
+  .contact{text-align:center;background:var(--panel);color:var(--ink);padding:54px clamp(24px,4vw,72px);
+    display:grid;place-items:center;}
+  .contact .mail,.contact .mail *{font-family:var(--ui-font)!important;font-weight:900!important;}
+  .contact .mail{font-size:clamp(24px,3.2vw,38px);letter-spacing:-.01em;
+    display:inline-block;margin:0 0 22px;color:var(--ink);text-decoration:none;
+    transition:opacity .2s ease;}
+  .contact .mail .mail-txt{border-bottom:1.5px solid rgba(26,26,26,.28);padding-bottom:2px;
+    transition:border-color .22s ease;}
+  .contact .mail:hover .mail-txt{border-color:var(--ink);}
+  .contact .mail:hover{opacity:.62;}
+  .socials{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+  .socials a{font-size:13px;letter-spacing:.01em;color:var(--ink);text-decoration:none;
+    height:36px;padding:0 18px;border-radius:999px;background:var(--chip);
+    display:inline-flex;align-items:center;line-height:1;
+    transition:background .22s ease,transform .2s cubic-bezier(.2,.8,.2,1);}
+  .socials a:hover{background:#e6e6e8;transform:translateY(-1px);}
+  .socials a:active{transform:translateY(0) scale(.97);}
+
+  footer{background:var(--ink);color:#fff;}
+  .foot-inner{width:100%;max-width:none;margin:0;padding:14px clamp(24px,4vw,72px);display:flex;
+    justify-content:space-between;align-items:center;font-size:11.5px;letter-spacing:.06em;flex-wrap:wrap;
+    gap:12px;color:#fff;min-height:52px;}
+  /* Logo in der Fusszeile kleiner — passt mit Luft in die schmale Zeile */
+  .foot-inner .logo{height:22px;flex:none;}
+  /* Impressum und Datenschutz muessen von jeder Seite erreichbar sein */
+  .foot-meta{display:flex;align-items:center;gap:18px;}
+  .foot-meta a{color:rgba(255,255,255,.66);text-decoration:none;transition:color .2s ease;}
+  .foot-meta a:hover{color:#fff;}
+
+
+  @media(max-width:860px){
+    .offer-grid{grid-template-columns:1fr;}
+    .way-desc{min-height:0;}
+    .about{grid-template-columns:1fr;}
+    .top-nav a:not(.studio):not(.active){display:none;}
+    .usp-line{font-size:clamp(13px,3.4vw,18px);white-space:normal;text-align:left;text-align-last:auto;}
+  }
+
+  /* ===== Mobile (Handy-Breite) =====
+     Die Topbar zeigt nur noch Logo + runden Mail-Knopf — von Anfang an,
+     also im selben Zustand wie am Desktop nach dem Scrollen. Kein Wort-Link,
+     nichts wird abgeschnitten. */
+  @media(max-width:620px){
+    /* Der Switch muss mit beiden Labels einzeilig in die Bildschirmbreite
+       passen. Schrift, Laufweite und Polsterung skalieren deshalb mit der
+       Breite mit, statt den Text im Knopf umbrechen zu lassen. */
+    .sec-head .switch{max-width:100%;}
+    .sec-head .switch button{font-size:clamp(8.5px,2.5vw,12.5px);
+      letter-spacing:clamp(.04em,.6vw,.16em);padding:0 clamp(8px,2.4vw,12px);}
+
+    .top-nav a:not(.studio){display:none;}
+    .top-nav a.studio{min-width:44px;width:44px;height:44px;padding:0;font-size:0;}
+    .top-nav a.studio .label-txt{display:none;}
+    .top-nav a.studio .ic-mail{opacity:1;transform:translate(-50%,-50%) scale(1);}
+
+    /* ===== Studio-Section: Video oben buendig, immer =====
+       Prinzip wie beim Hero: nicht der Inhalt bestimmt die Kante, sondern der
+       Bildschirm. Der letzte Abschnitt der Seite (Studio + Kontakt + Fusszeile)
+       bildet mobil EINEN Block von genau einer Bildschirmhoehe. Damit faellt der
+       Scroll-Anschlag zwangslaeufig auf die Oberkante dieses Blocks, und das
+       16:9-Video steht dort auf jedem Geraet vollstaendig am oberen Rand.
+
+       #tail traegt die Hoehe (100svh) und scrollt innerlich, falls der Text auf
+       sehr kurzen Geraeten nicht ganz hineinpasst. So bleibt die Oberkante fix
+       und trotzdem ist jeder Satz erreichbar. */
+    /* Der letzte Abschnitt (Studio + Kontakt + Fusszeile) ist mobil GENAU eine
+       Bildschirmhoehe hoch. Dadurch faellt der Scroll-Anschlag zwangslaeufig auf
+       seine Oberkante und das 16:9-Video steht auf jedem Geraet vollstaendig am
+       oberen Rand — dasselbe Prinzip wie beim Hero, der seine Hoehe ebenfalls vom
+       Bildschirm nimmt statt vom Inhalt. */
+    #tail{
+      height:100vh;height:100svh;
+      display:flex;flex-direction:column;
+      scroll-snap-align:start;scroll-snap-stop:always;
+    }
+    html.is-m{scroll-snap-type:y proximity;}
+    #tail>.contact,#tail>footer{flex:none;}
+
+    /* Video und Ueberschrift stehen fix; passt der Text nicht in den Rest, bekommt
+       nur er einen eigenen, weichen Scrollbereich. */
+    /* #studio traegt oben bewusst KEIN Padding — das randlose Video muss auf
+       der Oberkante des Snap-Blocks sitzen. Damit der sichtbare Abstand
+       Offering -> Studio trotzdem so gross ist wie Lookbook -> Offering
+       (56 unten + 56 oben), traegt Offering die fehlende Haelfte selbst. */
+    #offering{padding-bottom:70px;}
+    #studio{padding-top:0;padding-bottom:14px;display:flex;flex-direction:column;
+      flex:1;min-height:0;}
+    .about .pf{flex:none;}
+    #studio h2.sec{flex:none;}
+    .about .txt{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+      overscroll-behavior:contain;scrollbar-width:none;}
+    .about .txt::-webkit-scrollbar{width:0;height:0;}
+    /* Das Video zieht randlos ueber die volle Breite und steht als erstes Element,
+       noch vor der Ueberschrift (h2 ist kein Kind von .about, daher display:contents). */
+    .about{order:1;display:contents;}
+    .about .pf{order:1;width:100vw;margin-left:calc(50% - 50vw);border:none;}
+    #studio h2.sec{order:2;margin:20px 0 13px;}
+    .about .txt{order:3;}
+    /* Text in normaler Groesse — er muss sich nicht kleinrechnen, weil die
+       Blockkante die Position des Videos garantiert. */
+    #studio .about .txt p{font-size:14.5px;margin-bottom:12px;line-height:1.48;}
+    #studio .about .txt p.lead{font-size:16px;}
+    /* Kontakt und Fusszeile bleiben leicht kompakter als am Desktop. */
+    .contact{padding-top:22px;padding-bottom:42px;}
+    .contact .mail{margin-bottom:15px;}
+    .socials{gap:7px;}
+    .socials a{height:30px;padding:0 14px;font-size:12.5px;}
+
+    /* Fusszeile: Logo und Copyright bleiben in EINER Zeile nebeneinander.
+       Ohne nowrap bricht der Text unter das Logo und die Zeile wird doppelt hoch. */
+    .foot-inner{flex-wrap:nowrap;min-height:0;gap:10px;
+      padding-top:12px;padding-bottom:12px;padding-left:20px;padding-right:20px;}
+    .foot-inner .logo{height:17px;}
+    .foot-inner span{font-size:9.5px;letter-spacing:.03em;white-space:nowrap;
+      text-align:right;}
+    .foot-meta{gap:12px;}
+
+    /* Kicker im Hero: vollstaendig, in lesbarer Groesse. Die Laufweite wird
+       zurueckgenommen, damit die Zeile so schmal wie moeglich baut. */
+    /* So gross wie moeglich, ohne umzubrechen: die Zeile skaliert mit der
+       Bildschirmbreite (2.85vw entspricht ~11.1px bei 390px, ~12.3px bei 430px). */
+    .usp small{font-size:clamp(8.5px,2.85vw,13px);letter-spacing:.04em;margin-bottom:12px;}
+    .usp small .kicker-sub{letter-spacing:.06em;}
+    .usp small .kicker-dot{margin:0 .4em 0 .3em;}
+  }
+  /* Sehr schmale Handys (iPhone SE 1. Gen., 320px): Fusszeile passt so
+     noch in eine Zeile. */
+  @media(max-width:360px){
+    .foot-inner span{font-size:8.5px;letter-spacing:0;}
+    .foot-meta{gap:9px;}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .card{transition:none;}
+    .card:hover{transform:none;}
+    .way-desc .fade{animation:none;}
+  }
+
+  /* ===== Gemeinsame Schluss-Sektion: Studio-Film mit Vollbild-Player =====
+     Der Film ist der Knopf aus site.js (#studioFilm). Auf Desktop und iPad
+     oeffnet ein Klick den Player, auf dem Handy laeuft er nur still mit. */
+  #tail{line-height:1.5;}
+  .about .pf .studio-film{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;background:#111;}
+  html.is-m .about .pf .studio-film{cursor:default;}
+  html.is-m .about .pf .watch{display:none;}

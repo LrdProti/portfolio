@@ -1,0 +1,551 @@
+@font-face { font-family: "Radio Canada Big"; src: url("fonts/radio-canada-big-700-italic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+
+html.is-m,
+html.is-m body {
+  overflow: hidden;
+  overscroll-behavior: none;
+  scroll-snap-type: none;
+  background: var(--panel);
+}
+
+html.is-m #tail { display: none; }
+
+.mobile-feed {
+  --feed-gutter: max(16px, env(safe-area-inset-left), env(safe-area-inset-right));
+  --feed-bottom-inset: max(1px, env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  padding-bottom: var(--feed-bottom-inset);
+  height: 100vh;
+  height: 100dvh;
+  background: var(--panel);
+  color: var(--ink);
+}
+
+.feed-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--panel);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: center;
+  padding: env(safe-area-inset-top) var(--feed-gutter) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.feed-brand, .feed-nav button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.feed-brand {
+  justify-self: start;
+  display: grid;
+  align-items: center;
+  min-height: 48px;
+}
+.feed-brand img { display: block; width: auto; height: 27px; }
+
+.feed-studio-label { display: grid; justify-items: center; white-space: nowrap; }
+.feed-studio-label b { font: 900 clamp(12px, 3.5vw, 14px)/1.2 var(--ui-font) !important; }
+.feed-studio-label span { font-size: clamp(9px, 2.6vw, 10.5px); line-height: 1.4; }
+.feed-claim {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  height: 36px;
+  overflow: hidden;
+  overflow: clip;
+  background: var(--ink);
+  color: #fff;
+}
+.feed-claim * { font: italic 700 12px/16px "Radio Canada Big", Arial, sans-serif !important; }
+.feed-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* Laufband: zwei gleiche Haelften, Verschiebung um genau eine Haelfte. */
+.feed-ticker { display: flex; width: max-content; height: 100%; animation: feed-ticker 54s linear infinite; }
+.feed-ticker-group { display: flex; flex: none; align-items: center; gap: 7px; padding-right: 7px; }
+.feed-ticker-group > span { text-transform: uppercase; white-space: nowrap; }
+/* Punkt auf halber Hoehe der Grossbuchstaben. */
+.feed-ticker-group i { flex: none; width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+@keyframes feed-ticker { to { transform: translate3d(-50%, 0, 0); } }
+@media (prefers-reduced-motion: reduce) { .feed-ticker { animation: none; padding-left: var(--feed-gutter); } }
+
+.feed-contact {
+  justify-self: end;
+  height: 34px;
+  border-radius: 12px;
+  line-height: 1;
+  font-family: var(--ui-font) !important;
+  font-weight: 900 !important;
+}
+
+.feed-work > .feed-footer { scroll-snap-align: end; }
+.feed-work .feed-post:last-of-type { scroll-snap-align: none; }
+
+.feed-footer .foot-inner {
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+
+.feed-nav {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.feed-nav button {
+  min-height: 44px;
+  border-bottom: 2px solid transparent;
+  font-size: clamp(10px, 3vw, 12px);
+  white-space: nowrap;
+}
+.feed-nav { position: relative; }
+/* Unterstrich folgt dem Finger. */
+.feed-nav::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 25%;
+  height: 2px;
+  background: currentColor;
+  transform: translateX(calc(var(--pager-pos, 0) * 100%));
+  pointer-events: none;
+}
+.mobile-feed :focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+
+/* Keep the Safari-facing edge attached to the viewport across tab changes. */
+.feed-bottom-edge {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 2;
+  height: var(--feed-bottom-inset);
+  background: var(--ink);
+  pointer-events: none;
+}
+
+/* Pager: alle Reiter liegen nebeneinander, der Browser wischt selbst. */
+.feed-panels {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto hidden;
+  overscroll-behavior: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  background: var(--panel);
+}
+.feed-panels::-webkit-scrollbar { display: none; }
+.feed-panel {
+  position: relative;
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  background: var(--panel);
+  container-type: size;
+  --feed-claim-height: 36px;
+  height: 100%;
+  overflow: hidden auto;
+  overscroll-behavior-y: contain;
+  touch-action: pan-x pan-y pinch-zoom;
+}
+.feed-work { scroll-snap-type: y mandatory; }
+
+.feed-post {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: max(0px, calc(100cqh - var(--feed-claim-height)));
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  background: var(--panel);
+}
+.feed-post > img,
+.feed-film video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+.feed-film {
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+  background: #fff;
+  cursor: pointer;
+}
+.feed-film video { pointer-events: none; }
+
+.feed-project {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0 0 env(safe-area-inset-bottom);
+  border: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--ink);
+  background: #fff;
+}
+.feed-project-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  padding: calc(8px + env(safe-area-inset-top)) var(--feed-gutter) 8px;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+.feed-project > video {
+  display: block;
+  width: 100%;
+  max-height: 52dvh;
+  object-fit: contain;
+  background: #fff;
+}
+.feed-project-copy {
+  padding: 18px var(--feed-gutter) 28px;
+  font-size: 13px;
+}
+.feed-project-copy h2 { font-size: 20px; }
+.feed-project-role { margin: 8px 0 14px; }
+
+.feed-caption {
+  padding: 14px var(--feed-gutter) 16px;
+  border-bottom: 1px solid var(--line);
+}
+.feed-caption h2 { font-size: 15px; }
+.feed-caption p { margin-top: 3px; font-size: 12px; }
+.feed-info-content { min-height: max(0px, calc(100cqh - var(--feed-claim-height))); padding: 20px var(--feed-gutter) 28px; }
+.feed-info-content img { display: block; width: 100%; margin-bottom: 20px; object-fit: cover; }
+/* Randlos: hebt den Innenabstand oben und seitlich auf, nichts wird beschnitten. */
+.feed-info-content .feed-bleed {
+  display: block;
+  width: calc(100% + 2 * var(--feed-gutter));
+  max-width: none;
+  height: auto;
+  margin: -20px calc(-1 * var(--feed-gutter)) 20px;
+}
+.feed-studio-video { aspect-ratio: 16 / 9; background: #000; }
+.feed-info-content .feed-role { margin: -6px 0 16px; font-size: 11px; opacity: .6; }
+.feed-info-content > p + p:not(.feed-role) { margin-top: 12px; }
+.feed-info h2 { font-size: 24px; margin-bottom: 12px; }
+.feed-info h3 { font-size: 14px; }
+.feed-info-content p { font-size: 13px; }
+.feed-case { border-top: 1px solid var(--line); padding-block: 16px; }
+.feed-case p { margin-top: 6px; }
+
+@media (orientation: landscape) {
+  .feed-info-content img.feed-bleed { width: auto; max-width: 100%; height: calc(100cqh - var(--feed-claim-height)); margin-inline: auto; }
+  .feed-info-content video.feed-bleed { height: calc(100cqh - var(--feed-claim-height)); object-fit: contain; }
+}
+
+/* Letzter Beitrag und Footer passen zusammen auf einen Bildschirm. */
+.feed-work .feed-post:last-of-type {
+  height: max(0px, calc(100cqh - var(--feed-claim-height) - var(--feed-footer-height, 0px)));
+}
+
+.feed-footer { background: var(--ink); }
+.feed-inquiries {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px max(20px, env(safe-area-inset-right)) 8px max(20px, env(safe-area-inset-left));
+  border-block: 1px solid #4a4a4a;
+}
+.feed-mail { display: block; padding: 10px 0; color: #fff; }
+.feed-mail span { display: block; font-size: 10px; line-height: 14px; color: rgba(255, 255, 255, .66); }
+.feed-mail b { display: block; padding-top: 3px; font-size: 14px; line-height: 18px; font-weight: 700; white-space: nowrap; }
+/* Tippflaeche 34 x 44px, letztes Symbol buendig mit dem Text darunter. */
+.feed-social { display: flex; margin-right: -9px; }
+.feed-social a { display: grid; place-items: center; width: 34px; height: 44px; }
+.feed-social img { width: 16px; height: 16px; filter: invert(1); }
+@media (max-width: 359px) {
+  .feed-mail b { font-size: 11.5px; }
+  .feed-social { margin-right: -7.5px; }
+  .feed-social a { width: 31px; }
+}
+
+.feed-subnav {
+  display: flex;
+  gap: 24px;
+  margin: -8px 0 20px;
+  border-bottom: 1px solid var(--line);
+}
+.feed-subnav button {
+  appearance: none;
+  min-height: 44px;
+  padding: 0;
+  margin-bottom: -1px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.feed-subnav button[aria-pressed="true"] { border-color: currentColor; }
+
+#cases-workshops > p { margin-bottom: 16px; }
+.feed-guide {
+  display: grid;
+  grid-template-columns: 36% minmax(0, 1fr);
+  gap: 14px;
+  padding-block: 16px;
+  border-top: 1px solid var(--line);
+}
+.feed-guide-cover { display: block; aspect-ratio: 4 / 3; background: #f4f4f2; }
+.feed-guide-cover img { width: 100%; height: 100%; margin: 0; object-fit: contain; }
+.feed-guide h3 { font: 900 15px/1.18 var(--ui-font) !important; }
+.feed-guide .feed-guide-tag { margin-bottom: 4px; font-size: 10px; opacity: .6; }
+.feed-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  margin-top: 10px;
+  padding: 0 12px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: #fff;
+  font: 900 11px/1 var(--ui-font) !important;
+  white-space: nowrap;
+}
+.feed-open img { width: 14px; height: 14px; margin: 0; filter: invert(1); }
+#cases-workshops .feed-affiliate { margin: 8px 0 0; font-size: 10px; opacity: .6; }
+
+/* Reitertitel wie im freigegebenen Entwurf. */
+.feed-info-content h2 { font: 900 28px/1.1 var(--ui-font) !important; letter-spacing: -.02em; }
+
+.feed-case { display: grid; grid-template-columns: 36% minmax(0, 1fr); gap: 14px; }
+.feed-case img { margin: 0; aspect-ratio: 4 / 5; object-fit: cover; }
+.feed-case h3 { font: 900 16px/1.2 var(--ui-font) !important; }
+
+.feed-cta {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--ink);
+  color: #fff;
+  font: 900 14px/1 var(--ui-font) !important;
+  cursor: pointer;
+}
+.feed-book { margin-bottom: 24px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+.feed-book p { margin-bottom: 14px; }
+.feed-subnav[hidden] { display: none; }
+.feed-info { scroll-padding-bottom: calc(var(--feed-claim-height) + 16px); }
+
+/* About: Portraet reicht 1px unter das Laufband, sonst blitzt ein heller Streifen durch. */
+@media (orientation: portrait) {
+  #feed-about .feed-bleed {
+    height: calc(100cqh - var(--feed-claim-height) + 1px);
+    object-fit: cover;
+    object-position: 50% 100%;
+  }
+}
+
+/* Use Cases: Film-Hero, darunter Streifen zum Aufklappen. */
+#feed-cases .feed-info-content { display: flex; flex-direction: column; padding: 0; background: #000; }
+#cases-overview { flex: 1; display: flex; flex-direction: column; }
+.feed-hero { position: relative; flex: 1 0 clamp(260px, 52cqh, 440px); overflow: hidden; color: #fff; }
+.feed-hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.feed-hero::after { content: ""; position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, #000c); }
+.feed-hero h2 { position: absolute; z-index: 1; left: var(--feed-gutter); bottom: 20px; margin: 0; font: 900 clamp(42px, 13.4cqw, 60px)/.94 var(--ui-font) !important; }
+.feed-strip { border-top: 1px solid #000; color: #fff; background: #000; }
+.feed-strip summary { position: relative; display: flex; align-items: center; height: 84px; padding: 0 60px 0 10px; overflow: hidden; list-style: none; cursor: pointer; }
+.feed-strip summary::-webkit-details-marker { display: none; }
+.feed-strip summary img { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; object-fit: cover; object-position: 50% 40%; }
+.feed-strip summary::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, #000c, #0006 60%, #0007); }
+.feed-strip summary::after { content: "+"; position: absolute; z-index: 2; right: var(--feed-gutter); font: 900 30px/1 var(--ui-font); }
+.feed-strip[open] summary::after { content: "\2212"; }
+.feed-strip h3, .feed-learn h4, .feed-guides-head h4 {
+  font: italic 700 clamp(40px, 13.8cqw, 62px)/1 "Radio Canada Big", Arial, sans-serif !important;
+  letter-spacing: -.03em;
+  text-transform: uppercase;
+}
+.feed-strip h3 { position: relative; z-index: 2; white-space: nowrap; }
+/* Product Pilot entfernt: alle Streifentitel gleich gross. */
+.feed-strip-body { padding: 16px var(--feed-gutter) 22px; }
+.feed-strip ul { margin: 14px 0 0; padding: 0; list-style: none; }
+.feed-strip li { padding: 11px 0; border-top: 1px solid #444; font-size: 15px; }
+.feed-learn { padding: 24px var(--feed-gutter) 30px; }
+.feed-learn h4, .feed-guides-head h4 { margin: 0 0 10px -2px; font-size: clamp(38px, 12.4cqw, 56px) !important; white-space: nowrap; }
+.feed-learn .feed-cta { margin-top: 18px; background: #fff; color: #000; }
+.feed-guides-head { padding: 28px var(--feed-gutter) 18px; background: #fff; color: #000; }
+.feed-guides { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #000; }
+.feed-guides a { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: #f4f4f2; }
+.feed-guides a:last-child { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+.feed-guides img { width: 100%; height: 100%; margin: 0; object-fit: cover; }
+.feed-guides .feed-guide-portrait {
+  background: #cccbc7 url("training/portrait-wall-fill.webp") center / 100% 100% no-repeat;
+}
+.feed-guides .feed-guide-portrait img {
+  object-fit: contain;
+  mask-image: linear-gradient(90deg, transparent 25.67%, #000 26.3% 73.7%, transparent 74.33%);
+}
+.feed-guides b { position: absolute; left: 0; bottom: 0; padding: 6px 9px; background: #000; color: #fff; font: italic 700 11px/1.2 "Radio Canada Big", Arial, sans-serif !important; text-transform: uppercase; }
+.feed-strip .feed-affiliate { padding: 12px var(--feed-gutter) 16px; font-size: 10px; opacity: .7; }
+/* Eigene Ebene: nichts aus den Use Cases darf ueber dem Laufband liegen. */
+#cases-overview { isolation: isolate; position: relative; z-index: 0; }
+.feed-strip summary { padding-left: calc(var(--feed-gutter) - 2px); }
+/* Das Bild liegt hinter dem ganzen Streifen: immer in Farbe. */
+.feed-strip { position: relative; overflow: hidden; }
+.feed-strip summary { position: static; }
+.feed-strip summary::before { pointer-events: none; }
+.feed-strip summary::after { top: 27px; }
+.feed-strip[open] summary::before { background: linear-gradient(90deg, #000b, #0007 55%, #0004); }
+.feed-strip-body, .feed-learn { position: relative; z-index: 2; }
+.feed-strip-body p, .feed-strip li { text-shadow: 0 0 10px #0009; }
+.feed-strip li { border-color: #fff6; }
+.feed-guides-head, .feed-guides, .feed-strip .feed-affiliate { position: relative; z-index: 2; }
+.feed-strip .feed-affiliate { background: #000; opacity: 1; color: #b3b3b3; }
+/* Learn: Bild nur hinter dem Workshop-Teil, darunter liegen die Guides. */
+.feed-strip-learn[open] summary img, .feed-strip-learn[open] summary::before { bottom: auto; height: 340px; }
+
+/* iOS legt laufende Videos sonst ueber Schrift und Verlauf: alles im Hero bekommt eine eigene Ebene. */
+.feed-hero { isolation: isolate; }
+.feed-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; object-fit: cover; }
+.feed-hero video { z-index: 0; }
+.feed-hero::after { z-index: 1; transform: translate3d(0, 0, 1px); will-change: transform; }
+.feed-hero h2 { z-index: 2; transform: translate3d(0, 0, 2px); will-change: transform; }
+
+/* Kein Strich zwischen Kopfzeile und Seite. */
+.feed-header { border-bottom: 0 !important; }
+/* Ueberzieht man unten, erscheint Schwarz statt Weiss. Die Flaeche bleibt beim
+   Gummiband-Scrollen stehen: obere Haelfte weiss, untere schwarz. */
+.feed-panel { background: linear-gradient(var(--panel) 50%, #000 50%); }
+.feed-content { background: var(--panel); }
+
+/* Keine Trennstriche zwischen den Beitraegen. */
+.feed-caption { border-bottom: 0; }
+/* Project titles and Use Case links remain separate controls. */
+.feed-caption { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.feed-caption-title {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.feed-case-link {
+  display: inline-block;
+  margin-top: 1lh;
+  color: #b90000;
+  font-size: 13px;
+  padding: 2px 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.feed-post > img { cursor: pointer; }
+.feed-project > .feed-project-img { display: block; width: 100%; max-height: 70dvh; object-fit: contain; background: #fff; }
+.feed-project > [hidden] { display: none; }
+.feed-post, .feed-caption { min-width: 0; max-width: 100%; }
+.feed-caption p { width: 100%; }
+
+/* Reiter als Verb + Objekt: Verb gross, Objekt klein darunter, passt in den 84px-Streifen. */
+.feed-strip h3 { display: flex; flex-direction: column; font-size: clamp(34px, 11.4cqw, 50px) !important; line-height: .9 !important; }
+.feed-strip h3 span { margin-top: 4px; font-size: .44em; letter-spacing: 0; }
+
+/* Studio: Vollbild-Story "Inside the software" unter dem Studio-Text. Leiste oben benennt die Unterthemen. */
+.studio-story {
+  position: relative; height: max(320px, calc(100cqh - var(--feed-claim-height) - var(--feed-footer-height, 0px)));
+  margin: 32px calc(-1 * var(--feed-gutter)) -28px; overflow: hidden;
+  color: #fff; background: #000;
+}
+.studio-story-slide { position: absolute; inset: 0; margin: 0; }
+.studio-story-slide[hidden] { display: none; }
+.feed-info-content .studio-story-slide :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; object-fit: cover; }
+.studio-story::before, .studio-story::after { content: ""; position: absolute; z-index: 1; pointer-events: none; }
+.studio-story::before { inset: 0 0 82%; background: linear-gradient(#0009, transparent); }
+.studio-story::after { inset: 68% 0 0; background: linear-gradient(transparent, #000d); }
+.studio-story-slide figcaption { position: absolute; z-index: 2; left: var(--feed-gutter); right: var(--feed-gutter); bottom: 16px; }
+.studio-story-slide h3 { font: 800 clamp(16px, 5.7cqw, 26px)/1.1 var(--ui-font) !important; letter-spacing: -.01em; white-space: nowrap; }
+.feed-info-content .studio-story-slide p { margin-top: 6px; font-size: 11px; line-height: 1.4; opacity: .9; }
+.studio-story-bars { position: absolute; z-index: 4; top: 12px; left: var(--feed-gutter); right: var(--feed-gutter); display: flex; gap: 4px; }
+.studio-story-bar { position: relative; flex: 1; height: 30px; padding: 0; border: 0; background: none; color: #fff; text-align: left; cursor: pointer; }
+.studio-story-bar::before, .studio-story-bar::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; border-radius: 2px; }
+.studio-story-bar::before { background: #fff4; }
+.studio-story-bar::after { background: #fff; transform: scaleX(0); transform-origin: left center; will-change: transform; }
+.studio-story-bar.is-done::after { transform: scaleX(1); }
+.studio-story-bar.is-current::after { animation: studio-story-fill var(--story-time, 7s) linear forwards; }
+.studio-story.is-paused .studio-story-bar.is-current::after { animation-play-state: paused; }
+.studio-story-bar span { position: absolute; top: 7px; left: 0; right: 2px; font: 700 8px/1.25 ui-monospace, Menlo, monospace; letter-spacing: .02em; opacity: .5; }
+.studio-story-bar.is-current span { opacity: 1; }
+@keyframes studio-story-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.feed-info-content .studio-story-head { position: absolute; z-index: 3; top: 44px; left: var(--feed-gutter); right: var(--feed-gutter); display: flex; justify-content: space-between; margin: 0; font: 700 10px ui-monospace, Menlo, monospace; }
+.studio-story-prev, .studio-story-next { touch-action: manipulation; position: absolute; z-index: 3; top: 40px; bottom: 90px; width: 50%; padding: 0; border: 0; background: none; cursor: pointer; }
+.studio-story-prev { left: 0; } .studio-story-next { right: 0; }
+@media (prefers-reduced-motion: reduce) { .studio-story-bar.is-current::after { animation: none; transform: scaleX(1); } }
+
+/* Learn-Kachel: "+ Free Guides" in SKINGEN-Rot */
+.feed-strip h3 span.feed-strip-red { color: #ED1212; }
+
+/* ===== Use Cases Handy: Ueberschrift rot, Kacheln bauen sich beim Aufklappen auf (10.12.26) ===== */
+.mobile-feed .feed-strip[open]:not(.is-closing) .feed-strip-body > *,
+.mobile-feed .feed-strip[open]:not(.is-closing) .feed-strip-body li,
+.mobile-feed .feed-strip[open]:not(.is-closing) .feed-learn > *,
+.mobile-feed .feed-strip[open]:not(.is-closing) .feed-guides-head > *,
+.mobile-feed .feed-strip[open]:not(.is-closing) .feed-guides > * { animation: mfUp .6s both cubic-bezier(.2, 0, 0, 1); }
+.mobile-feed .feed-strip[open] .feed-strip-body > :nth-child(1) { animation-delay: .12s; }
+.mobile-feed .feed-strip[open] .feed-strip-body > :nth-child(2) { animation-delay: .2s; }
+.mobile-feed .feed-strip[open] .feed-strip-body li:nth-child(1) { animation-delay: .26s; }
+.mobile-feed .feed-strip[open] .feed-strip-body li:nth-child(2) { animation-delay: .32s; }
+.mobile-feed .feed-strip[open] .feed-strip-body li:nth-child(3) { animation-delay: .38s; }
+.mobile-feed .feed-strip[open] .feed-strip-body li:nth-child(4) { animation-delay: .44s; }
+.mobile-feed .feed-strip[open] .feed-strip-body li:nth-child(5) { animation-delay: .5s; }
+.mobile-feed .feed-strip[open] .feed-strip-body li:nth-child(n+6) { animation-delay: .56s; }
+.mobile-feed .feed-strip[open] .feed-learn > :nth-child(2), .mobile-feed .feed-strip[open] .feed-guides-head > :nth-child(2) { animation-delay: .1s; }
+.mobile-feed .feed-strip[open] .feed-learn > :nth-child(n+3) { animation-delay: .18s; }
+.mobile-feed .feed-strip[open] .feed-guides > :nth-child(1) { animation-delay: .22s; }
+.mobile-feed .feed-strip[open] .feed-guides > :nth-child(2) { animation-delay: .29s; }
+.mobile-feed .feed-strip[open] .feed-guides > :nth-child(3) { animation-delay: .36s; }
+.mobile-feed .feed-strip[open] .feed-guides > :nth-child(n+4) { animation-delay: .43s; }
+.mobile-feed .feed-strip.is-closing .feed-strip-body, .mobile-feed .feed-strip.is-closing .feed-learn,
+.mobile-feed .feed-strip.is-closing .feed-guides-head, .mobile-feed .feed-strip.is-closing .feed-guides { opacity: 0; transform: translateY(10px); transition: opacity .25s, transform .3s; }
+@keyframes mfUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .mobile-feed .feed-strip * { animation: none !important; transition: none !important; } }
+/* Aufklappen: Neuberechnung auf die Kachel begrenzen (fluessiger) */
+.mobile-feed #feed-cases { contain: layout paint; }
+.mobile-feed .feed-strip { contain: layout paint; }
+.mobile-feed .feed-strip summary img { will-change: transform; backface-visibility: hidden; }
+/* Kacheln nahtlos: keine schwarze Trennlinie, Bild und Abdunklung mit fester Hoehe (--mh aus JS), nur die Kachel waechst */
+.mobile-feed .feed-strip { border-top: 0; }
+.mobile-feed .feed-strip:not(.feed-strip-learn) summary::before { bottom: auto; height: var(--mh, 100%); }
+/* FLIP-Akkordeon: spaetere Kacheln liegen ueber frueheren, der schwarze Vorhang deckt unter der letzten ab */
+.mobile-feed .feed-strips { position: relative; overflow: clip; }
+.mobile-feed .feed-strip { z-index: 1; }
+.mobile-feed .feed-strip:nth-child(2) { z-index: 2; } .mobile-feed .feed-strip:nth-child(3) { z-index: 3; }
+.mobile-feed .feed-strip:nth-child(4) { z-index: 4; } .mobile-feed .feed-strip:nth-child(5) { z-index: 5; }
+.mobile-feed .feed-strip:nth-child(6) { z-index: 6; }
+.mobile-feed .feed-strip-cover { position: absolute; left: 0; right: 0; top: 100%; height: 200vh; background: #000; z-index: 20; pointer-events: none; }
+.mobile-feed .feed-strips { z-index: 0; isolation: isolate; }
+/* Flackern auf dem iPhone: Ebenen wurden pro Animation neu angelegt und wieder verworfen (Text kurz leer/grau).
+   Jetzt bleiben Kacheln, Vorhang und alles darunter dauerhaft eigene GPU-Ebenen. Oben wieder der helle Gummiband-Hintergrund. */
+.mobile-feed .feed-strip, .mobile-feed .feed-strip-cover, .mobile-feed .mf-mover { will-change: transform; }
+/* iOS legt GPU-Ebenen sonst ueber den Text: Bild ohne backface-Trick, Text und Abdunklung als eigene Ebenen darueber */
+.mobile-feed .feed-strip summary img { -webkit-backface-visibility: visible; backface-visibility: visible; z-index: 0; }
+.mobile-feed .feed-strip summary::before { transform: translateZ(0); }
+.mobile-feed .feed-strip summary::after, .mobile-feed .feed-strip h3, .mobile-feed .feed-strip-body, .mobile-feed .feed-learn,
+.mobile-feed .feed-guides-head, .mobile-feed .feed-guides { transform: translateZ(0); }
+.mobile-feed #feed-cases .mf-mover { position: relative; z-index: 1; }
+
+/* Plan: geschlossen die Augen zeigen (passt zu sy 0.34 in mobile-feed.js) */
+.mobile-feed .feed-strip[data-use-case="plan"] summary img { object-position: 50% 34%; }

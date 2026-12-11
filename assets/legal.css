@@ -1,0 +1,28 @@
+/* Impressum und Datenschutz: gleicher Footer wie auf der Startseite (mobile-feed.css). */
+:root { --ui-font: var(--wide); --panel: #fff; --line: #e8e8e8; --feed-gutter: 16px; }
+html, body { min-height: 100%; }
+body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; background: var(--ink); }
+body > .feed-header, body > .legal { background: #fff; width: 100%; max-width: none; margin: 0; }
+body > .legal-head { padding: 0 var(--pad); }
+body > .legal { flex: 1; padding: 32px max(var(--pad), calc((100vw - 68ch) / 2)) 56px; }
+.legal p, .legal a { overflow-wrap: anywhere; }
+.feed-footer { padding-bottom: env(safe-area-inset-bottom); }
+.feed-footer a { text-decoration: none; }
+.feed-social img { display: block; max-width: none; }
+.foot-inner { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-block: 12px; color: #fff; }
+.foot-inner .logo { display: block; width: auto; height: 17px; flex: none; }
+.foot-meta { display: flex; gap: 12px; }
+.foot-inner span { font-size: 9.5px; letter-spacing: .03em; white-space: nowrap; }
+.foot-meta a { color: rgba(255, 255, 255, .66); }
+.foot-meta a[aria-current] { color: #fff; }
+@media (max-width: 360px) { .foot-inner span { font-size: 8.5px; letter-spacing: 0; } .foot-meta { gap: 9px; } }
+/* Breiter als eine Laufband-Haelfte: stehen lassen statt Luecke zeigen. */
+@media (min-width: 1500px) { .feed-ticker { animation: none; } }
+
+/* Kopfzeile wie bei den Free Guides, ohne aktiven Reiter. */
+.legal-page .feed-header { z-index: 20; }
+.legal-page .feed-brand { display: grid; }
+.legal-page .feed-nav a { display: grid; place-items: center; min-height: 44px; font-size: clamp(10px, 3vw, 12px); white-space: nowrap; text-decoration: none; color: inherit; }
+.legal-page .feed-nav::after { display: none; }
+body.legal-page > .legal { padding-top: 76px; }
+.legal b { font-weight: 800; }

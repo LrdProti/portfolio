@@ -1,0 +1,102 @@
+/* Probe: Gewitter aus weissen Blitzen beim Ueberziehen unter dem Footer. Nur in /schwarz/.
+   Ganz unten kann nur nach unten ueberzogen werden: Flaeche komplett schwarz. */
+.feed-panel.feed-at-end {
+  background-image: url("blitze/blitz-1.svg"), url("blitze/blitz-2.svg"), linear-gradient(#000, #000);
+  background-repeat: no-repeat;
+  background-position: center top, center top, 0 0;
+  background-size: auto 100%, auto 100%, 100% 100%;
+  animation: feed-blitze 3.2s infinite;
+}
+@keyframes feed-blitze {
+  0.00% { background-image: url("blitze/blitz-1.svg"), url("blitze/blitz-2.svg"), linear-gradient(#000, #000); }
+  3.12% { background-image: url("blitze/blitz-1.svg"), url("blitze/blitz-2.svg"), linear-gradient(#000, #000); }
+  3.75% { background-image: none, none, linear-gradient(#000, #000); }
+  5.00% { background-image: none, none, linear-gradient(#000, #000); }
+  5.25% { background-image: url("blitze/blitz-2.svg"), url("blitze/blitz-1.svg"), linear-gradient(#000, #000); }
+  7.50% { background-image: url("blitze/blitz-2.svg"), url("blitze/blitz-1.svg"), linear-gradient(#000, #000); }
+  7.75% { background-image: none, none, linear-gradient(#000, #000); }
+  12.38% { background-image: none, none, linear-gradient(#000, #000); }
+  12.50% { background-image: url("blitze/blitz-3.svg"), url("blitze/blitz-4.svg"), linear-gradient(#000, #000); }
+  15.62% { background-image: url("blitze/blitz-3.svg"), url("blitze/blitz-4.svg"), linear-gradient(#000, #000); }
+  16.25% { background-image: none, none, linear-gradient(#000, #000); }
+  17.50% { background-image: none, none, linear-gradient(#000, #000); }
+  17.75% { background-image: url("blitze/blitz-4.svg"), url("blitze/blitz-3.svg"), linear-gradient(#000, #000); }
+  20.00% { background-image: url("blitze/blitz-4.svg"), url("blitze/blitz-3.svg"), linear-gradient(#000, #000); }
+  20.25% { background-image: none, none, linear-gradient(#000, #000); }
+  24.88% { background-image: none, none, linear-gradient(#000, #000); }
+  25.00% { background-image: url("blitze/blitz-5.svg"), url("blitze/blitz-6.svg"), linear-gradient(#000, #000); }
+  28.12% { background-image: url("blitze/blitz-5.svg"), url("blitze/blitz-6.svg"), linear-gradient(#000, #000); }
+  28.75% { background-image: none, none, linear-gradient(#000, #000); }
+  30.00% { background-image: none, none, linear-gradient(#000, #000); }
+  30.25% { background-image: url("blitze/blitz-6.svg"), url("blitze/blitz-5.svg"), linear-gradient(#000, #000); }
+  32.50% { background-image: url("blitze/blitz-6.svg"), url("blitze/blitz-5.svg"), linear-gradient(#000, #000); }
+  32.75% { background-image: none, none, linear-gradient(#000, #000); }
+  37.38% { background-image: none, none, linear-gradient(#000, #000); }
+  37.50% { background-image: url("blitze/blitz-2.svg"), url("blitze/blitz-7.svg"), linear-gradient(#000, #000); }
+  40.62% { background-image: url("blitze/blitz-2.svg"), url("blitze/blitz-7.svg"), linear-gradient(#000, #000); }
+  41.25% { background-image: none, none, linear-gradient(#000, #000); }
+  42.50% { background-image: none, none, linear-gradient(#000, #000); }
+  42.75% { background-image: url("blitze/blitz-7.svg"), url("blitze/blitz-2.svg"), linear-gradient(#000, #000); }
+  45.00% { background-image: url("blitze/blitz-7.svg"), url("blitze/blitz-2.svg"), linear-gradient(#000, #000); }
+  45.25% { background-image: none, none, linear-gradient(#000, #000); }
+  49.88% { background-image: none, none, linear-gradient(#000, #000); }
+  50.00% { background-image: url("blitze/blitz-8.svg"), url("blitze/blitz-3.svg"), linear-gradient(#000, #000); }
+  53.12% { background-image: url("blitze/blitz-8.svg"), url("blitze/blitz-3.svg"), linear-gradient(#000, #000); }
+  53.75% { background-image: none, none, linear-gradient(#000, #000); }
+  55.00% { background-image: none, none, linear-gradient(#000, #000); }
+  55.25% { background-image: url("blitze/blitz-3.svg"), url("blitze/blitz-8.svg"), linear-gradient(#000, #000); }
+  57.50% { background-image: url("blitze/blitz-3.svg"), url("blitze/blitz-8.svg"), linear-gradient(#000, #000); }
+  57.75% { background-image: none, none, linear-gradient(#000, #000); }
+  62.38% { background-image: none, none, linear-gradient(#000, #000); }
+  62.50% { background-image: url("blitze/blitz-4.svg"), url("blitze/blitz-1.svg"), linear-gradient(#000, #000); }
+  65.62% { background-image: url("blitze/blitz-4.svg"), url("blitze/blitz-1.svg"), linear-gradient(#000, #000); }
+  66.25% { background-image: none, none, linear-gradient(#000, #000); }
+  67.50% { background-image: none, none, linear-gradient(#000, #000); }
+  67.75% { background-image: url("blitze/blitz-1.svg"), url("blitze/blitz-4.svg"), linear-gradient(#000, #000); }
+  70.00% { background-image: url("blitze/blitz-1.svg"), url("blitze/blitz-4.svg"), linear-gradient(#000, #000); }
+  70.25% { background-image: none, none, linear-gradient(#000, #000); }
+  74.88% { background-image: none, none, linear-gradient(#000, #000); }
+  75.00% { background-image: url("blitze/blitz-6.svg"), url("blitze/blitz-5.svg"), linear-gradient(#000, #000); }
+  78.12% { background-image: url("blitze/blitz-6.svg"), url("blitze/blitz-5.svg"), linear-gradient(#000, #000); }
+  78.75% { background-image: none, none, linear-gradient(#000, #000); }
+  80.00% { background-image: none, none, linear-gradient(#000, #000); }
+  80.25% { background-image: url("blitze/blitz-5.svg"), url("blitze/blitz-6.svg"), linear-gradient(#000, #000); }
+  82.50% { background-image: url("blitze/blitz-5.svg"), url("blitze/blitz-6.svg"), linear-gradient(#000, #000); }
+  82.75% { background-image: none, none, linear-gradient(#000, #000); }
+  87.38% { background-image: none, none, linear-gradient(#000, #000); }
+  87.50% { background-image: url("blitze/blitz-7.svg"), url("blitze/blitz-8.svg"), linear-gradient(#000, #000); }
+  90.62% { background-image: url("blitze/blitz-7.svg"), url("blitze/blitz-8.svg"), linear-gradient(#000, #000); }
+  91.25% { background-image: none, none, linear-gradient(#000, #000); }
+  92.50% { background-image: none, none, linear-gradient(#000, #000); }
+  92.75% { background-image: url("blitze/blitz-8.svg"), url("blitze/blitz-7.svg"), linear-gradient(#000, #000); }
+  95.00% { background-image: url("blitze/blitz-8.svg"), url("blitze/blitz-7.svg"), linear-gradient(#000, #000); }
+  95.25% { background-image: none, none, linear-gradient(#000, #000); }
+  99.88% { background-image: none, none, linear-gradient(#000, #000); }
+}
+@media (prefers-reduced-motion: reduce) { .feed-panel.feed-at-end { animation: none; } }
+
+/* Menue: kein Unterstrich, der aktive Reiter ist schwarz, die anderen heller. */
+.feed-nav::after { display: none !important; }
+.feed-nav button, .feed-nav a { opacity: .45; transition: opacity .25s ease; }
+.feed-nav [aria-current] { opacity: 1; font-weight: 700; }
+
+/* Variante: Work ohne Text, alles steht in der Projektansicht. */
+.feed-work .feed-caption { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+
+/* Variante ohne Text: jedes Werk eine Seite, Weissraum davor, ein Wisch = naechstes Werk.
+   Hochformate stehen unten direkt ueber dem Laufband, Querformate in der Mitte. */
+.feed-work .feed-post { grid-template-rows: minmax(0, 1fr); padding: 56px 0 0; place-items: end center; }
+.feed-work .feed-post:is(#work-white-studio, #work-nyc-1977, #work-dior-pre-fall, #work-fat-ice-race, #work-silencio, #work-tropical) { place-items: center; padding: 28px 0; }
+.feed-work .feed-film { display: grid; place-items: inherit; width: 100%; height: 100%; background: transparent; }
+.feed-work .feed-post > img, .feed-work .feed-film video {
+  width: auto; height: auto; max-width: 100%; max-height: 100%;
+  object-fit: contain;
+  /* Schneidet die hellen Randpixel der Dateien ab. */
+  clip-path: inset(2px);
+}
+/* Der Beschnitt darf keinen Rand hinterlassen: Medien 2px groesser als ihr Platz. */
+.feed-work .feed-post { overflow: hidden; }
+.feed-work .feed-post > img, .feed-work .feed-film video { margin: -2px; max-width: calc(100% + 4px); max-height: calc(100% + 4px); }
+.feed-work .feed-post:is(#work-white-studio, #work-nyc-1977, #work-dior-pre-fall, #work-silencio, #work-tropical) :is(img, video) { width: calc(100% + 4px); }
+/* Jedes Werk mittig: oben zur Menueleiste und unten zum Laufband gleich viel Weiss. */
+.feed-work .feed-post, .feed-work .feed-post:is(#work-white-studio, #work-nyc-1977, #work-dior-pre-fall, #work-fat-ice-race, #work-silencio, #work-tropical) { place-items: center; padding: 28px 0; }

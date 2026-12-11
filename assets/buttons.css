@@ -1,0 +1,50 @@
+/* Buttonmuster 01: eckig, weiss, schwarzer Rahmen, harter Schatten, Mono-Schrift. */
+.feed-contact, .feed-cta, .feed-float-back, .art .cta {
+  border-radius: 0 !important;
+  background: #fff !important;
+  color: #000 !important;
+  border: 2px solid #000 !important;
+  box-shadow: 3px 3px 0 #000;
+  font: 700 12px/1 var(--mono) !important;
+  letter-spacing: 0 !important;
+  text-transform: lowercase;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .08s ease, box-shadow .08s ease;
+}
+.feed-contact *, .feed-cta *, .art .cta * { font: inherit !important; color: inherit !important; }
+/* Antippen: der Button sinkt in seinen Schatten. */
+.feed-contact:active, .feed-cta:active, .feed-float-back:active, .art .cta:active { transform: translate(3px, 3px); box-shadow: 0 0 0 #000 !important; }
+
+/* Kopfzeile: Contact genau so breit wie das Logo links (27px hoch, 334x132). */
+.feed-header .feed-contact {
+  display: grid !important;
+  place-items: center;
+  width: calc(27px * 334 / 132);
+  height: 32px !important;
+  margin-right: 3px;
+  padding: 0 !important;
+}
+
+.feed-cta { width: calc(100% - 5px) !important; min-height: 52px; font-size: 16px !important; box-shadow: 5px 5px 0 #000; }
+.feed-cta:active { transform: translate(5px, 5px); }
+
+/* Projektansicht und Formular: Zurueck-Buttons. */
+.feed-project-bar { border-bottom: 0; }
+.feed-project-bar .feed-contact { display: inline-grid !important; place-items: center; height: 40px !important; padding: 0 14px !important; font-size: 13px !important; }
+/* Guides: Higgsfield-Button und schwebender Zurueck-Button. */
+.art .cta { justify-content: center; min-height: 52px; margin-right: 25px; font-size: 15px !important; box-shadow: 5px 5px 0 #000; }
+.art .cta:active { transform: translate(5px, 5px); }
+.art .cta span img { filter: none; }
+.feed-float-back {
+  position: fixed;
+  z-index: 30;
+  left: 16px;
+  top: calc(env(safe-area-inset-top) + 104px);
+  display: grid;
+  place-items: center;
+  height: 40px;
+  padding: 0 14px;
+  font-size: 13px !important;
+}
+.art #faq + .cta { margin-bottom: 20px; }
